@@ -1,26 +1,121 @@
 @import "tailwindcss";
 
+/* ─── Brand Tokens ─────────────────────────────────────────────────────────── */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Teal scale */
+  --teal-50:  #F0FAFB;
+  --teal-100: #D4EEF3;
+  --teal-200: #A9DCE7;
+  --teal-300: #7ECBDB;
+  --teal-400: #53B9CF;
+  --teal-500: #28A8C3;
+  --teal-600: #1A8AA3;
+  --teal-700: #156B80;
+  --teal-800: #0F4C5C;
+  --teal-900: #0A2E37;
+
+  /* Coral scale */
+  --coral-50:  #FEF3F0;
+  --coral-100: #FDE4DC;
+  --coral-200: #FCC8B9;
+  --coral-300: #F9AE96;
+  --coral-400: #F79473;
+  --coral-500: #F4845F;
+  --coral-600: #E8673D;
+  --coral-700: #D44F27;
+  --coral-800: #B03D1C;
+  --coral-900: #8C2E12;
+
+  /* Semantic tokens */
+  --color-bg:             #F7F5F2;
+  --color-surface:        #FFFFFF;
+  --color-border:         rgba(15,76,92,0.10);
+  --color-border-strong:  rgba(15,76,92,0.20);
+  --color-text-primary:   #0A2E37;
+  --color-text-secondary: #4A6670;
+  --color-text-tertiary:  #7A9AA3;
+  --color-cta:            #F4845F;
+  --color-cta-text:       #0A2E37;
+
+  /* Spacing (8px base) */
+  --space-1:  0.5rem;
+  --space-2:  1rem;
+  --space-3:  1.5rem;
+  --space-4:  2rem;
+  --space-6:  3rem;
+  --space-8:  4rem;
+  --space-12: 6rem;
+
+  /* Radius */
+  --radius-sm:   4px;
+  --radius-md:   8px;
+  --radius-lg:   12px;
+  --radius-xl:   16px;
+  --radius-full: 9999px;
+
+  /* Shadows (teal-tinted) */
+  --shadow-sm: 0 1px 3px rgba(10,46,55,0.06), 0 1px 2px rgba(10,46,55,0.04);
+  --shadow-md: 0 4px 12px rgba(10,46,55,0.08), 0 2px 4px rgba(10,46,55,0.05);
+  --shadow-lg: 0 12px 32px rgba(10,46,55,0.10), 0 4px 8px rgba(10,46,55,0.06);
+
+  /* Motion */
+  --ease-out:        cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast:   150ms;
+  --duration-normal: 300ms;
+  --duration-slow:   600ms;
 }
+
+/* ─── Tailwind v4 Theme Extension ───────────────────────────────────────────── */
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Teal palette */
+  --color-teal-50:  var(--teal-50);
+  --color-teal-100: var(--teal-100);
+  --color-teal-200: var(--teal-200);
+  --color-teal-300: var(--teal-300);
+  --color-teal-400: var(--teal-400);
+  --color-teal-500: var(--teal-500);
+  --color-teal-600: var(--teal-600);
+  --color-teal-700: var(--teal-700);
+  --color-teal-800: var(--teal-800);
+  --color-teal-900: var(--teal-900);
+
+  /* Coral palette */
+  --color-coral-50:  var(--coral-50);
+  --color-coral-100: var(--coral-100);
+  --color-coral-200: var(--coral-200);
+  --color-coral-300: var(--coral-300);
+  --color-coral-400: var(--coral-400);
+  --color-coral-500: var(--coral-500);
+  --color-coral-600: var(--coral-600);
+  --color-coral-700: var(--coral-700);
+  --color-coral-800: var(--coral-800);
+  --color-coral-900: var(--coral-900);
+
+  /* Brand aliases */
+  --color-brand-bg:      #F7F5F2;
+  --color-brand-surface: #FFFFFF;
+  --color-brand-primary: #0F4C5C;
+
+  /* Font families */
+  --font-display: var(--font-display), Georgia, serif;
+  --font-body:    var(--font-body), system-ui, sans-serif;
+
+  /* Teal-tinted shadows */
+  --shadow-sm: var(--shadow-sm);
+  --shadow-md: var(--shadow-md);
+  --shadow-lg: var(--shadow-lg);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+/* ─── Base Styles ───────────────────────────────────────────────────────────── */
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-bg);
+  color: var(--color-text-primary);
 }
+
+/* ─── Font Utilities ────────────────────────────────────────────────────────── */
+
+.font-display { font-family: var(--font-display), Georgia, serif; }
+.font-body    { font-family: var(--font-body), system-ui, sans-serif; }
