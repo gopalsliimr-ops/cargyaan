@@ -1,0 +1,1702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CarGyaan — Brand Guidelines</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,300;1,9..144,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet" />
+  <style>
+    /* ─── TOKENS ─────────────────────────────────────────────── */
+    :root {
+      /* Primary — Deep Teal */
+      --teal-50:  #F0FAFB;
+      --teal-100: #D4EEF3;
+      --teal-200: #A9DCE7;
+      --teal-300: #7ECBDB;
+      --teal-400: #53B9CF;
+      --teal-500: #28A8C3;
+      --teal-600: #1A8AA3;
+      --teal-700: #156B80;
+      --teal-800: #0F4C5C;
+      --teal-900: #0A2E37;
+
+      /* Accent — Soft Coral */
+      --coral-50:  #FEF3F0;
+      --coral-100: #FDE4DC;
+      --coral-200: #FCC8B9;
+      --coral-300: #F9AE96;
+      --coral-400: #F79473;
+      --coral-500: #F4845F;
+      --coral-600: #E8673D;
+      --coral-700: #D44F27;
+      --coral-800: #B03D1C;
+      --coral-900: #8C2E12;
+
+      /* Neutrals (warm) */
+      --neutral-50:  #F7F5F2;
+      --neutral-100: #EDE9E3;
+      --neutral-200: #D8D2C9;
+      --neutral-300: #C0B8AC;
+      --neutral-400: #A89E90;
+      --neutral-500: #8A7F72;
+      --neutral-600: #6B6157;
+      --neutral-700: #4F4740;
+      --neutral-800: #342F2B;
+      --neutral-900: #1A1714;
+
+      /* Semantic */
+      --color-bg:             #F7F5F2;
+      --color-surface:        #FFFFFF;
+      --color-surface-raised: #FAFAF8;
+      --color-border:         rgba(15,76,92,0.10);
+      --color-border-strong:  rgba(15,76,92,0.20);
+      --color-text-primary:   #0A2E37;
+      --color-text-secondary: #4A6670;
+      --color-text-tertiary:  #7A9AA3;
+      --color-accent:         #0F4C5C;
+      --color-accent-hover:   #0A2E37;
+      --color-cta:            #F4845F;
+      --color-cta-hover:      #E8673D;
+      --color-cta-text:       #0A2E37;
+
+      /* Typography */
+      --font-display: 'Fraunces', Georgia, serif;
+      --font-body:    'DM Sans', system-ui, sans-serif;
+
+      /* Spacing (8px base) */
+      --space-1:  0.5rem;
+      --space-2:  1rem;
+      --space-3:  1.5rem;
+      --space-4:  2rem;
+      --space-6:  3rem;
+      --space-8:  4rem;
+      --space-12: 6rem;
+      --space-16: 8rem;
+
+      /* Radius */
+      --radius-sm:   4px;
+      --radius-md:   8px;
+      --radius-lg:   12px;
+      --radius-xl:   16px;
+      --radius-full: 9999px;
+
+      /* Shadow */
+      --shadow-sm: 0 1px 3px rgba(10,46,55,0.06), 0 1px 2px rgba(10,46,55,0.04);
+      --shadow-md: 0 4px 12px rgba(10,46,55,0.08), 0 2px 4px rgba(10,46,55,0.05);
+      --shadow-lg: 0 12px 32px rgba(10,46,55,0.10), 0 4px 8px rgba(10,46,55,0.06);
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --duration-fast:   150ms;
+      --duration-normal: 300ms;
+      --duration-slow:   600ms;
+    }
+
+    /* ─── RESET ──────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      background: var(--color-bg);
+      color: var(--color-text-primary);
+      font-size: 1rem;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+
+    /* ─── LAYOUT ─────────────────────────────────────────────── */
+    .container { max-width: 960px; margin: 0 auto; padding: 0 var(--space-4); }
+    .section { padding: var(--space-12) 0; border-bottom: 1px solid var(--color-border); }
+    .section:last-child { border-bottom: none; }
+    .section-label {
+      font-family: var(--font-body);
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--color-cta);
+      margin-bottom: var(--space-2);
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      font-weight: 600;
+      color: var(--color-text-primary);
+      line-height: 1.15;
+      margin-bottom: var(--space-2);
+    }
+    .section-desc {
+      font-size: 1.0625rem;
+      color: var(--color-text-secondary);
+      max-width: 600px;
+      line-height: 1.7;
+      margin-bottom: var(--space-6);
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-4); }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-3); }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-3); }
+    @media (max-width: 640px) {
+      .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      .grid-3 { grid-template-columns: repeat(2, 1fr); }
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    /* ─── NAV ────────────────────────────────────────────────── */
+    .nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(247,245,242,0.90);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--color-border);
+      padding: var(--space-2) 0;
+    }
+    .nav-inner {
+      max-width: 960px; margin: 0 auto; padding: 0 var(--space-4);
+      display: flex; align-items: center; justify-content: space-between; gap: var(--space-4);
+    }
+    .nav-logo { display: flex; align-items: center; gap: 10px; }
+    .nav-logo-text {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--color-text-primary);
+      letter-spacing: -0.02em;
+    }
+    .nav-links {
+      display: flex; gap: var(--space-3); list-style: none;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--color-text-secondary);
+      transition: color var(--duration-fast);
+      white-space: nowrap;
+    }
+    .nav-links a:hover { color: var(--color-accent); }
+    .nav-links a:focus-visible { outline: 2px solid var(--teal-500); outline-offset: 3px; border-radius: var(--radius-sm); }
+
+    /* ─── HERO ───────────────────────────────────────────────── */
+    .hero {
+      padding: var(--space-16) 0 var(--space-12);
+      background: linear-gradient(160deg, var(--teal-900) 0%, var(--teal-800) 60%, #0D3D4F 100%);
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 70% 50%, rgba(244,132,95,0.12) 0%, transparent 60%);
+    }
+    .hero-content { position: relative; z-index: 1; }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--teal-300); margin-bottom: var(--space-4);
+    }
+    .hero-eyebrow-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--coral-500); }
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 8vw, 5.5rem);
+      font-weight: 600; line-height: 1.05; letter-spacing: -0.03em;
+      color: #FAFAF8;
+      margin-bottom: var(--space-3);
+    }
+    .hero-title em { font-style: italic; color: var(--coral-400); }
+    .hero-subtitle {
+      font-size: clamp(1rem, 2vw, 1.25rem);
+      color: var(--teal-200); font-weight: 300; line-height: 1.6;
+      max-width: 500px; margin-bottom: var(--space-6);
+    }
+    .hero-meta {
+      display: flex; align-items: center; gap: var(--space-3); flex-wrap: wrap;
+    }
+    .hero-meta-item {
+      font-size: 0.8125rem; color: var(--teal-300); display: flex; align-items: center; gap: 6px;
+    }
+    .hero-meta-dot { width: 3px; height: 3px; border-radius: 50%; background: var(--teal-600); }
+
+    /* ─── LOGO SECTION ───────────────────────────────────────── */
+    .logo-showcase {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-3);
+    }
+    @media (max-width: 640px) { .logo-showcase { grid-template-columns: 1fr; } }
+    .logo-variant {
+      border-radius: var(--radius-lg);
+      padding: var(--space-6) var(--space-4);
+      display: flex; flex-direction: column; align-items: center; gap: var(--space-3);
+    }
+    .logo-variant-label {
+      font-size: 0.75rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase;
+    }
+    .logo-variant.light { background: var(--color-surface); border: 1px solid var(--color-border); }
+    .logo-variant.light .logo-variant-label { color: var(--color-text-tertiary); }
+    .logo-variant.dark { background: var(--teal-900); }
+    .logo-variant.dark .logo-variant-label { color: var(--teal-500); }
+    .logo-variant.coral { background: var(--coral-500); }
+    .logo-variant.coral .logo-variant-label { color: rgba(255,255,255,0.6); }
+
+    .logo-mark svg { width: 48px; height: 48px; }
+    .logo-wordmark {
+      font-family: var(--font-display);
+      font-size: 1.625rem; font-weight: 600; letter-spacing: -0.025em; line-height: 1;
+    }
+    .logo-full { display: flex; align-items: center; gap: 12px; }
+
+    .clear-space-demo {
+      border: 1.5px dashed var(--color-border-strong);
+      border-radius: var(--radius-md);
+      padding: var(--space-4);
+      display: inline-flex; align-items: center; justify-content: center;
+      position: relative; margin-top: var(--space-4);
+    }
+    .clear-space-label {
+      position: absolute; top: 8px; left: 12px;
+      font-size: 0.625rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--color-text-tertiary);
+    }
+
+    .dont-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-3); }
+    @media (max-width: 640px) { .dont-grid { grid-template-columns: 1fr; } }
+    .dont-item {
+      border: 1.5px solid #FCC8B9;
+      border-radius: var(--radius-md);
+      padding: var(--space-4) var(--space-3);
+      background: var(--coral-50);
+      text-align: center;
+    }
+    .dont-item-x {
+      font-size: 1rem; color: var(--coral-500); font-weight: 700; margin-bottom: var(--space-2);
+    }
+    .dont-item p {
+      font-size: 0.8125rem; color: var(--color-text-secondary); line-height: 1.5;
+    }
+
+    /* ─── COLOR SECTION ──────────────────────────────────────── */
+    .color-family { margin-bottom: var(--space-6); }
+    .color-family-name {
+      font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--color-text-tertiary); margin-bottom: var(--space-2);
+    }
+    .color-swatches { display: flex; gap: 4px; height: 72px; border-radius: var(--radius-md); overflow: hidden; }
+    .color-swatch { flex: 1; position: relative; cursor: default; transition: flex var(--duration-fast); }
+    .color-swatch:hover { flex: 2; }
+    .color-swatch-label {
+      position: absolute; bottom: 8px; left: 8px;
+      font-size: 0.5625rem; font-weight: 600; line-height: 1.2;
+      opacity: 0; transition: opacity var(--duration-fast);
+      white-space: nowrap;
+    }
+    .color-swatch:hover .color-swatch-label { opacity: 1; }
+
+    .primary-colors { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-3); margin-bottom: var(--space-6); }
+    @media (max-width: 640px) { .primary-colors { grid-template-columns: 1fr; } }
+    .primary-color-card {
+      border-radius: var(--radius-lg); overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+    .primary-color-swatch { height: 120px; }
+    .primary-color-info { padding: var(--space-3); background: var(--color-surface); }
+    .primary-color-name { font-size: 0.9375rem; font-weight: 600; color: var(--color-text-primary); margin-bottom: 4px; }
+    .primary-color-role { font-size: 0.75rem; color: var(--color-text-tertiary); margin-bottom: var(--space-1); }
+    .primary-color-hex { font-family: 'Courier New', monospace; font-size: 0.8125rem; color: var(--color-text-secondary); }
+
+    .usage-rule {
+      display: flex; gap: var(--space-3); align-items: flex-start;
+      padding: var(--space-3); background: var(--color-surface);
+      border-radius: var(--radius-md); border: 1px solid var(--color-border);
+      margin-bottom: var(--space-2);
+    }
+    .usage-rule-bar { width: 4px; border-radius: 2px; flex-shrink: 0; align-self: stretch; }
+    .usage-rule-content {}
+    .usage-rule-title { font-size: 0.9375rem; font-weight: 600; margin-bottom: 4px; }
+    .usage-rule-desc { font-size: 0.875rem; color: var(--color-text-secondary); line-height: 1.5; }
+
+    /* ─── TYPOGRAPHY ─────────────────────────────────────────── */
+    .type-specimen {
+      padding: var(--space-6); background: var(--color-surface);
+      border: 1px solid var(--color-border); border-radius: var(--radius-lg);
+      margin-bottom: var(--space-4);
+    }
+    .type-specimen-meta {
+      display: flex; justify-content: space-between; align-items: baseline;
+      border-bottom: 1px solid var(--color-border); padding-bottom: var(--space-2); margin-bottom: var(--space-4);
+    }
+    .type-specimen-name { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--color-text-tertiary); }
+    .type-specimen-details { font-size: 0.75rem; color: var(--color-text-tertiary); font-family: 'Courier New', monospace; }
+
+    .type-scale-row {
+      display: flex; align-items: baseline; gap: var(--space-4); padding: var(--space-2) 0;
+      border-bottom: 1px solid var(--color-border);
+    }
+    .type-scale-row:last-child { border-bottom: none; }
+    .type-scale-meta { width: 120px; flex-shrink: 0; }
+    .type-scale-label { font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-text-tertiary); }
+    .type-scale-size { font-size: 0.6875rem; color: var(--color-text-tertiary); font-family: 'Courier New', monospace; margin-top: 2px; }
+    .type-scale-sample { flex: 1; line-height: 1.2; }
+
+    .font-pair-demo {
+      padding: var(--space-6); background: var(--color-surface);
+      border: 1px solid var(--color-border); border-radius: var(--radius-lg);
+      margin-bottom: var(--space-3);
+    }
+    .font-pair-demo .display { font-family: var(--font-display); font-size: 2rem; font-weight: 600; line-height: 1.1; letter-spacing: -0.02em; color: var(--color-text-primary); margin-bottom: var(--space-1); }
+    .font-pair-demo .body { font-family: var(--font-body); font-size: 1rem; line-height: 1.7; color: var(--color-text-secondary); }
+
+    /* ─── SPACING ────────────────────────────────────────────── */
+    .spacing-row {
+      display: flex; align-items: center; gap: var(--space-4); margin-bottom: var(--space-2);
+    }
+    .spacing-visual { background: var(--teal-200); border-radius: 3px; height: 20px; flex-shrink: 0; }
+    .spacing-meta { display: flex; gap: var(--space-4); }
+    .spacing-token { font-family: 'Courier New', monospace; font-size: 0.8125rem; color: var(--color-accent); }
+    .spacing-value { font-size: 0.8125rem; color: var(--color-text-secondary); }
+
+    /* ─── RADIUS ─────────────────────────────────────────────── */
+    .radius-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--space-3); }
+    @media (max-width: 640px) { .radius-grid { grid-template-columns: repeat(3, 1fr); } }
+    .radius-item { text-align: center; }
+    .radius-demo {
+      width: 64px; height: 64px; background: var(--teal-100); border: 2px solid var(--teal-300);
+      margin: 0 auto var(--space-2);
+    }
+    .radius-name { font-size: 0.75rem; font-weight: 600; color: var(--color-text-primary); }
+    .radius-value { font-size: 0.6875rem; color: var(--color-text-tertiary); font-family: 'Courier New', monospace; margin-top: 2px; }
+    .radius-use { font-size: 0.6875rem; color: var(--color-text-tertiary); margin-top: 4px; line-height: 1.4; }
+
+    /* ─── ICONS ──────────────────────────────────────────────── */
+    .icon-grid { display: flex; flex-wrap: wrap; gap: var(--space-4); }
+    .icon-item {
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      padding: var(--space-3); background: var(--color-surface);
+      border: 1px solid var(--color-border); border-radius: var(--radius-md);
+      width: 88px;
+    }
+    .icon-item svg { width: 24px; height: 24px; stroke: var(--teal-800); stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .icon-item-label { font-size: 0.625rem; color: var(--color-text-tertiary); text-align: center; }
+
+    .icon-rules { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); }
+    @media (max-width: 640px) { .icon-rules { grid-template-columns: 1fr; } }
+    .icon-rule {
+      padding: var(--space-3); border-radius: var(--radius-md);
+      border: 1px solid var(--color-border); background: var(--color-surface);
+    }
+    .icon-rule.do { border-color: var(--teal-200); background: var(--teal-50); }
+    .icon-rule.dont { border-color: var(--coral-200); background: var(--coral-50); }
+    .icon-rule-tag {
+      font-size: 0.625rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .icon-rule.do .icon-rule-tag { color: var(--teal-700); }
+    .icon-rule.dont .icon-rule-tag { color: var(--coral-700); }
+    .icon-rule p { font-size: 0.8125rem; color: var(--color-text-secondary); line-height: 1.5; }
+
+    /* ─── VOICE & TONE ───────────────────────────────────────── */
+    .principle-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-3); margin-bottom: var(--space-6); }
+    @media (max-width: 640px) { .principle-grid { grid-template-columns: 1fr; } }
+    .principle-card {
+      padding: var(--space-4); background: var(--color-surface);
+      border: 1px solid var(--color-border); border-radius: var(--radius-lg);
+    }
+    .principle-number {
+      width: 28px; height: 28px; border-radius: 50%; background: var(--teal-800);
+      color: white; display: flex; align-items: center; justify-content: center;
+      font-size: 0.75rem; font-weight: 700; margin-bottom: var(--space-2);
+    }
+    .principle-title { font-family: var(--font-display); font-size: 1.125rem; font-weight: 600; margin-bottom: 6px; }
+    .principle-desc { font-size: 0.875rem; color: var(--color-text-secondary); line-height: 1.6; }
+
+    .copy-examples { }
+    .copy-example {
+      margin-bottom: var(--space-3); padding: var(--space-4);
+      background: var(--color-surface); border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+    }
+    .copy-context {
+      font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--color-text-tertiary); margin-bottom: var(--space-2);
+    }
+    .copy-pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); }
+    @media (max-width: 640px) { .copy-pair { grid-template-columns: 1fr; } }
+    .copy-item { padding: var(--space-2) var(--space-3); border-radius: var(--radius-md); }
+    .copy-item.do { background: var(--teal-50); border: 1px solid var(--teal-200); }
+    .copy-item.dont { background: var(--coral-50); border: 1px solid var(--coral-200); }
+    .copy-tag {
+      font-size: 0.5625rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .copy-item.do .copy-tag { color: var(--teal-700); }
+    .copy-item.dont .copy-tag { color: var(--coral-700); }
+    .copy-text { font-size: 0.9375rem; color: var(--color-text-primary); line-height: 1.5; }
+
+    /* ─── COMPONENTS ─────────────────────────────────────────── */
+    .component-showcase {
+      padding: var(--space-6); background: var(--color-surface);
+      border: 1px solid var(--color-border); border-radius: var(--radius-lg);
+      margin-bottom: var(--space-4);
+    }
+    .component-title {
+      font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--color-text-tertiary); margin-bottom: var(--space-4);
+      padding-bottom: var(--space-2); border-bottom: 1px solid var(--color-border);
+    }
+    .btn-row { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--font-body); font-weight: 500; cursor: pointer;
+      border: none;
+      border-radius: var(--radius-md); white-space: nowrap;
+      transition: background var(--duration-fast) var(--ease-out),
+                  color var(--duration-fast) var(--ease-out),
+                  box-shadow var(--duration-fast) var(--ease-out),
+                  transform var(--duration-fast) var(--ease-out),
+                  border-color var(--duration-fast) var(--ease-out);
+    }
+    .btn:focus-visible {
+      outline: 2px solid var(--teal-500);
+      outline-offset: 3px;
+    }
+    .btn-cta:focus-visible { outline-color: var(--coral-700); }
+    .btn-primary {
+      background: var(--teal-800); color: white;
+      padding: 12px 24px; font-size: 0.9375rem;
+    }
+    .btn-primary:hover { background: var(--teal-900); transform: translateY(-1px); box-shadow: var(--shadow-md); }
+    .btn-secondary {
+      background: transparent; color: var(--teal-800);
+      border: 1.5px solid var(--teal-800); padding: 11px 24px; font-size: 0.9375rem;
+    }
+    .btn-secondary:hover { background: var(--teal-50); }
+    .btn-cta {
+      background: var(--coral-500); color: var(--color-cta-text);
+      padding: 12px 24px; font-size: 0.9375rem;
+    }
+    .btn-cta:hover { background: var(--coral-600); color: var(--color-cta-text); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(244,132,95,0.35); }
+    .btn-ghost {
+      background: transparent; color: var(--color-text-secondary);
+      padding: 12px 16px; font-size: 0.9375rem;
+    }
+    .btn-ghost:hover { color: var(--teal-800); background: var(--teal-50); }
+    .btn-sm { padding: 8px 16px; font-size: 0.8125rem; }
+    .btn-lg { padding: 16px 32px; font-size: 1.0625rem; border-radius: var(--radius-lg); }
+    .btn-disabled { opacity: 0.4; cursor: not-allowed; }
+
+    /* Badges */
+    .badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 4px 10px; border-radius: var(--radius-full);
+      font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.04em;
+    }
+    .badge-teal { background: var(--teal-100); color: var(--teal-800); }
+    .badge-coral { background: var(--coral-100); color: var(--coral-800); }
+    .badge-neutral { background: var(--neutral-100); color: var(--neutral-700); }
+    .badge-success { background: #D1FAE5; color: #065F46; }
+    .badge-dot { width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+
+    /* Card */
+    .vehicle-card {
+      background: var(--color-surface); border-radius: var(--radius-lg);
+      border: 1px solid var(--color-border); overflow: hidden;
+      box-shadow: var(--shadow-sm); max-width: 280px;
+      transition: box-shadow var(--duration-normal), transform var(--duration-normal) var(--ease-out);
+    }
+    .vehicle-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-2px); }
+    .vehicle-card-img {
+      height: 140px; background: var(--teal-50);
+      display: flex; align-items: center; justify-content: center; position: relative;
+    }
+    .vehicle-card-img-placeholder { font-size: 0.75rem; color: var(--teal-300); letter-spacing: 0.04em; }
+    .vehicle-card-badge { position: absolute; top: 10px; left: 10px; }
+    .vehicle-card-save {
+      position: absolute; top: 4px; right: 4px;
+      width: 44px; height: 44px; border-radius: 50%;
+      background: white; display: flex; align-items: center; justify-content: center;
+      box-shadow: var(--shadow-sm); cursor: pointer; border: none;
+    }
+    .vehicle-card-save:focus-visible { outline: 2px solid var(--teal-500); outline-offset: 2px; }
+    .vehicle-card-body { padding: var(--space-3); }
+    .vehicle-card-brand { font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-text-tertiary); }
+    .vehicle-card-name { font-size: 1.0625rem; font-weight: 600; color: var(--color-text-primary); margin-top: 2px; }
+    .vehicle-card-price { font-size: 1.25rem; font-weight: 700; color: var(--color-text-primary); margin-top: 6px; }
+    .vehicle-card-price span { font-size: 0.6875rem; font-weight: 400; color: var(--color-text-tertiary); margin-left: 4px; }
+    .vehicle-card-meta { display: flex; gap: var(--space-2); margin-top: 10px; }
+    .vehicle-card-tag { font-size: 0.6875rem; color: var(--color-text-tertiary); display: flex; align-items: center; gap: 4px; }
+
+    /* Promise badge */
+    .promise-badge {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 12px 16px; border-radius: var(--radius-md);
+      background: var(--teal-50); border: 1px solid var(--teal-200);
+    }
+    .promise-icon { width: 18px; height: 18px; stroke: var(--teal-700); stroke-width: 2; fill: none; flex-shrink: 0; }
+    .promise-text { font-size: 0.875rem; font-weight: 500; color: var(--teal-800); }
+
+    /* Input */
+    .input-group { display: flex; flex-direction: column; gap: 6px; max-width: 320px; }
+    .input-label { font-size: 0.875rem; font-weight: 500; color: var(--color-text-primary); }
+    .input-field {
+      padding: 10px 14px; border-radius: var(--radius-md);
+      border: 1.5px solid var(--color-border-strong);
+      font-family: var(--font-body); font-size: 0.9375rem; color: var(--color-text-primary);
+      background: var(--color-surface);
+      transition: border-color var(--duration-fast), box-shadow var(--duration-fast);
+      outline: none;
+    }
+    .input-field:focus { border-color: var(--teal-600); box-shadow: 0 0 0 3px var(--teal-100); }
+    .input-field::placeholder { color: var(--color-text-tertiary); }
+    .input-hint { font-size: 0.75rem; color: var(--color-text-tertiary); }
+    .input-error .input-field { border-color: var(--coral-500); }
+    .input-error .input-hint { color: var(--coral-600); }
+
+    /* ─── IMAGERY ────────────────────────────────────────────── */
+    .imagery-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); }
+    @media (max-width: 640px) { .imagery-grid { grid-template-columns: 1fr; } }
+    .imagery-card {
+      border-radius: var(--radius-lg); overflow: hidden;
+      border: 1px solid var(--color-border);
+    }
+    .imagery-preview {
+      height: 160px; display: flex; align-items: center; justify-content: center;
+      font-size: 0.8125rem; color: var(--color-text-tertiary);
+      letter-spacing: 0.04em;
+    }
+    .imagery-info { padding: var(--space-3); background: var(--color-surface); }
+    .imagery-tag {
+      font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .imagery-card.car-photo .imagery-tag { color: var(--teal-700); }
+    .imagery-card.people-photo .imagery-tag { color: var(--coral-700); }
+    .imagery-rule { font-size: 0.875rem; color: var(--color-text-secondary); line-height: 1.5; }
+
+    /* ─── MOTION ─────────────────────────────────────────────── */
+    .motion-row {
+      display: flex; align-items: center; gap: var(--space-4); padding: var(--space-3) 0;
+      border-bottom: 1px solid var(--color-border);
+    }
+    .motion-row:last-child { border-bottom: none; }
+    .motion-name { width: 120px; font-size: 0.8125rem; font-weight: 600; color: var(--color-text-primary); }
+    .motion-value { font-family: 'Courier New', monospace; font-size: 0.75rem; color: var(--color-text-secondary); flex: 1; }
+    .motion-use { font-size: 0.75rem; color: var(--color-text-tertiary); flex: 1; }
+
+    /* ─── SUMMARY ────────────────────────────────────────────── */
+    .summary-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-3); }
+    @media (max-width: 640px) { .summary-grid { grid-template-columns: 1fr; } }
+    .summary-card {
+      padding: var(--space-4); background: var(--color-surface);
+      border: 1px solid var(--color-border); border-radius: var(--radius-lg);
+    }
+    .summary-card-label {
+      font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--color-text-tertiary); margin-bottom: var(--space-1);
+    }
+    .summary-card-value {
+      font-family: var(--font-display); font-size: 1.125rem; font-weight: 600;
+      color: var(--color-text-primary); line-height: 1.3;
+    }
+    .summary-card-sub { font-size: 0.8125rem; color: var(--color-text-secondary); margin-top: 4px; }
+
+    /* ─── CONTRAST TABLE ────────────────────────────────────── */
+    .contrast-table { width: 100%; border-collapse: collapse; margin-top: var(--space-3); font-size: 0.875rem; }
+    .contrast-table th { text-align: left; font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-text-tertiary); padding: var(--space-1) var(--space-2); border-bottom: 1px solid var(--color-border-strong); }
+    .contrast-table td { padding: var(--space-1) var(--space-2); border-bottom: 1px solid var(--color-border); color: var(--color-text-secondary); vertical-align: middle; }
+    .contrast-table tr:last-child td { border-bottom: none; }
+    .contrast-pass { color: #065F46; font-weight: 700; }
+    .contrast-fail { color: var(--coral-700); font-weight: 700; }
+    .contrast-swatch { width: 14px; height: 14px; border-radius: 3px; display: inline-block; vertical-align: middle; margin-right: 6px; border: 1px solid rgba(0,0,0,0.08); }
+
+    /* ─── GRID SPEC ──────────────────────────────────────────── */
+    .grid-spec-row { display: flex; align-items: baseline; gap: var(--space-4); padding: var(--space-2) 0; border-bottom: 1px solid var(--color-border); }
+    .grid-spec-row:last-child { border-bottom: none; }
+    .grid-spec-label { width: 130px; flex-shrink: 0; font-size: 0.8125rem; font-weight: 600; color: var(--color-text-primary); }
+    .grid-spec-value { font-family: 'Courier New', monospace; font-size: 0.75rem; color: var(--color-text-secondary); flex: 1; }
+    .grid-spec-note { font-size: 0.75rem; color: var(--color-text-tertiary); flex: 1; }
+    .grid-breakpoint-demo { display: grid; gap: 8px; margin-top: var(--space-3); }
+    .grid-breakpoint-demo .grid-row { display: flex; gap: 6px; align-items: center; }
+    .grid-breakpoint-demo .grid-label { font-size: 0.6875rem; font-weight: 600; width: 80px; flex-shrink: 0; color: var(--color-text-tertiary); text-transform: uppercase; letter-spacing: 0.06em; }
+    .grid-col { height: 24px; background: var(--teal-100); border-radius: 4px; border: 1px solid var(--teal-200); flex: 1; }
+
+    /* ─── DIVIDER ────────────────────────────────────────────── */
+    .divider { height: 1px; background: var(--color-border); margin: var(--space-6) 0; }
+
+    /* ─── FOOTER ─────────────────────────────────────────────── */
+    .footer {
+      padding: var(--space-8) 0; text-align: center;
+      background: var(--teal-900);
+    }
+    .footer p { font-size: 0.875rem; color: var(--teal-400); }
+    .footer strong { color: var(--teal-200); }
+
+    /* ─── ANIMATIONS ─────────────────────────────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .animate-in { animation: fadeUp 0.6s var(--ease-out) forwards; }
+    @media (prefers-reduced-motion: reduce) {
+      * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <div class="nav-logo">
+        <!-- Compass mark (inline) -->
+        <svg width="24" height="24" viewBox="0 0 40 40" fill="none">
+          <path d="M20 3 L23.5 17 L20 21 L16.5 17 Z" fill="#0F4C5C"/>
+          <path d="M20 37 L23.5 23 L20 19 L16.5 23 Z" fill="#0F4C5C" opacity="0.35"/>
+          <path d="M37 20 L23 23.5 L19 20 L23 16.5 Z" fill="#0F4C5C" opacity="0.55"/>
+          <path d="M3 20 L17 23.5 L21 20 L17 16.5 Z" fill="#0F4C5C" opacity="0.55"/>
+          <circle cx="20" cy="20" r="2.5" fill="#F4845F"/>
+        </svg>
+        <span class="nav-logo-text">CarGyaan</span>
+      </div>
+      <ul class="nav-links">
+        <li><a href="#logo">Logo</a></li>
+        <li><a href="#color">Color</a></li>
+        <li><a href="#type">Typography</a></li>
+        <li><a href="#spacing">Spacing</a></li>
+        <li><a href="#icons">Icons</a></li>
+        <li><a href="#voice">Voice</a></li>
+        <li><a href="#components">Components</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-content">
+      <p class="hero-eyebrow">
+        <span class="hero-eyebrow-dot"></span>
+        Brand Guidelines — v1.0
+      </p>
+      <h1 class="hero-title">
+        Car<em>Gyaan</em><br/>Brand System
+      </h1>
+      <p class="hero-subtitle">
+        The design language of trust. Every decision here serves one purpose — making a car buyer feel they are in safe, knowledgeable hands.
+      </p>
+      <div class="hero-meta">
+        <span class="hero-meta-item">Deep Teal · Soft Coral · Off White</span>
+        <span class="hero-meta-dot"></span>
+        <span class="hero-meta-item">Fraunces · DM Sans</span>
+        <span class="hero-meta-dot"></span>
+        <span class="hero-meta-item">2026</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- BRAND FOUNDATION -->
+  <section class="section" id="foundation">
+    <div class="container">
+      <p class="section-label">01 — Foundation</p>
+      <h2 class="section-title">Brand Foundation</h2>
+      <p class="section-desc">Every design decision flows from these four anchors. When in doubt, return here.</p>
+
+      <div class="summary-grid">
+        <div class="summary-card">
+          <p class="summary-card-label">Core Emotion</p>
+          <p class="summary-card-value">Trust</p>
+          <p class="summary-card-sub">The single feeling every touchpoint must earn</p>
+        </div>
+        <div class="summary-card">
+          <p class="summary-card-label">Brand Personality</p>
+          <p class="summary-card-value">The Knowledgeable Friend</p>
+          <p class="summary-card-sub">Warm but sharp. No agenda. Straight talk.</p>
+        </div>
+        <div class="summary-card">
+          <p class="summary-card-label">Brand Promise</p>
+          <p class="summary-card-value">One dealer. No spam. Ever.</p>
+          <p class="summary-card-sub">The moat. Never compromise this in product or design.</p>
+        </div>
+        <div class="summary-card">
+          <p class="summary-card-label">Aesthetic Direction</p>
+          <p class="summary-card-value">Teal Clarity</p>
+          <p class="summary-card-sub">Modern, differentiated, calm intelligence</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOGO -->
+  <section class="section" id="logo">
+    <div class="container">
+      <p class="section-label">02 — Logo</p>
+      <h2 class="section-title">Logo System</h2>
+      <p class="section-desc">The CarGyaan logo is a compass mark paired with the wordmark in Fraunces. The compass represents guidance, knowledge, and direction — the brand's core metaphor.</p>
+
+      <!-- Logo anatomy -->
+      <div style="margin-bottom: var(--space-6);">
+        <p style="font-size:0.75rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--color-text-tertiary);margin-bottom:var(--space-3);">Logo Anatomy</p>
+        <div style="display:flex;align-items:center;gap:var(--space-6);padding:var(--space-6);background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-lg);flex-wrap:wrap;">
+          <!-- Large compass -->
+          <div style="text-align:center;">
+            <svg width="64" height="64" viewBox="0 0 40 40" fill="none" style="margin-bottom:8px;">
+              <path d="M20 3 L23.5 17 L20 21 L16.5 17 Z" fill="#0F4C5C"/>
+              <path d="M20 37 L23.5 23 L20 19 L16.5 23 Z" fill="#0F4C5C" opacity="0.35"/>
+              <path d="M37 20 L23 23.5 L19 20 L23 16.5 Z" fill="#0F4C5C" opacity="0.55"/>
+              <path d="M3 20 L17 23.5 L21 20 L17 16.5 Z" fill="#0F4C5C" opacity="0.55"/>
+              <circle cx="20" cy="20" r="2.5" fill="#F4845F"/>
+            </svg>
+            <p style="font-size:0.625rem;color:var(--color-text-tertiary);text-transform:uppercase;letter-spacing:0.1em;">Compass Mark</p>
+          </div>
+          <!-- Plus sign -->
+          <p style="font-size:2rem;color:var(--color-border-strong);font-weight:300;">+</p>
+          <!-- Wordmark -->
+          <div style="text-align:center;">
+            <p style="font-family:var(--font-display);font-size:2.25rem;font-weight:600;letter-spacing:-0.025em;color:var(--teal-800);margin-bottom:8px;line-height:1;">CarGyaan</p>
+            <p style="font-size:0.625rem;color:var(--color-text-tertiary);text-transform:uppercase;letter-spacing:0.1em;">Wordmark in Fraunces</p>
+          </div>
+          <!-- Equals -->
+          <p style="font-size:2rem;color:var(--color-border-strong);font-weight:300;">=</p>
+          <!-- Full logo -->
+          <div style="text-align:center;">
+            <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px;">
+              <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                <path d="M20 3 L23.5 17 L20 21 L16.5 17 Z" fill="#0F4C5C"/>
+                <path d="M20 37 L23.5 23 L20 19 L16.5 23 Z" fill="#0F4C5C" opacity="0.35"/>
+                <path d="M37 20 L23 23.5 L19 20 L23 16.5 Z" fill="#0F4C5C" opacity="0.55"/>
+                <path d="M3 20 L17 23.5 L21 20 L17 16.5 Z" fill="#0F4C5C" opacity="0.55"/>
+                <circle cx="20" cy="20" r="2.5" fill="#F4845F"/>
+              </svg>
+              <span style="font-family:var(--font-display);font-size:1.625rem;font-weight:600;letter-spacing:-0.025em;color:var(--teal-800);">CarGyaan</span>
+            </div>
+            <p style="font-size:0.625rem;color:var(--color-text-tertiary);text-transform:uppercase;letter-spacing:0.1em;">Full Logo</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Logo variants -->
+      <p style="font-size:0.75rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--color-text-tertiary);margin-bottom:var(--space-3);">Logo Variants</p>
+      <div class="logo-showcase" style="margin-bottom:var(--space-6);">
+        <!-- Light -->
+        <div class="logo-variant light">
+          <div class="logo-full">
+            <svg width="36" height="36" viewBox="0 0 40 40" fill="none">
+              <path d="M20 3 L23.5 17 L20 21 L16.5 17 Z" fill="#0F4C5C"/>
+              <path d="M20 37 L23.5 23 L20 19 L16.5 23 Z" fill="#0F4C5C" opacity="0.35"/>
+              <path d="M37 20 L23 23.5 L19 20 L23 16.5 Z" fill="#0F4C5C" opacity="0.55"/>
+              <path d="M3 20 L17 23.5 L21 20 L17 16.5 Z" fill="#0F4C5C" opacity="0.55"/>
+              <circle cx="20" cy="20" r="2.5" fill="#F4845F"/>
+            </svg>
+            <span class="logo-wordmark" style="color:var(--teal-800);">CarGyaan</span>
+          </div>
+          <p class="logo-variant-label">Primary — Light BG</p>
+        </div>
+        <!-- Dark -->
+        <div class="logo-variant dark">
+          <div class="logo-full">
+            <svg width="36" height="36" viewBox="0 0 40 40" fill="none">
+              <path d="M20 3 L23.5 17 L20 21 L16.5 17 Z" fill="#7ECBDB"/>
+              <path d="M20 37 L23.5 23 L20 19 L16.5 23 Z" fill="#7ECBDB" opacity="0.4"/>
+              <path d="M37 20 L23 23.5 L19 20 L23 16.5 Z" fill="#7ECBDB" opacity="0.6"/>
+              <path d="M3 20 L17 23.5 L21 20 L17 16.5 Z" fill="#7ECBDB" opacity="0.6"/>
+              <circle cx="20" cy="20" r="2.5" fill="#F4845F"/>
+            </svg>
+            <span class="logo-wordmark" style="color:#FAFAF8;">CarGyaan</span>
+          </div>
+          <p class="logo-variant-label">Reversed — Dark BG</p>
+        </div>
+        <!-- Coral -->
+        <div class="logo-variant coral">
+          <div class="logo-full">
+            <svg width="36" height="36" viewBox="0 0 40 40" fill="none">
+              <path d="M20 3 L23.5 17 L20 21 L16.5 17 Z" fill="white"/>
+              <path d="M20 37 L23.5 23 L20 19 L16.5 23 Z" fill="white" opacity="0.4"/>
+              <path d="M37 20 L23 23.5 L19 20 L23 16.5 Z" fill="white" opacity="0.6"/>
+              <path d="M3 20 L17 23.5 L21 20 L17 16.5 Z" fill="white" opacity="0.6"/>
+              <circle cx="20" cy="20" r="2.5" fill="rgba(255,255,255,0.5)"/>
+            </svg>
+            <span class="logo-wordmark" style="color:white;">CarGyaan</span>
+          </div>
+          <p class="logo-variant-label">Accent — Coral BG</p>
+        </div>
+      </div>
+
+      <!-- Clear space -->
+      <p style="font-size:0.75rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--color-text-tertiary);margin-bottom:var(--space-3);">Clear Space</p>
+      <div style="padding:var(--space-4);background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-lg);margin-bottom:var(--space-6);">
+        <div class="clear-space-demo">
+          <span class="clear-space-label">Clear space = height of compass mark</span>
+          <div style="display:flex;align-items:center;gap:12px;">
+            <svg width="32" height="32" viewBox="0 0 40 40" fill="none">
+              <path d="M20 3 L23.5 17 L20 21 L16.5 17 Z" fill="#0F4C5C"/>
+              <path d="M20 37 L23.5 23 L20 19 L16.5 23 Z" fill="#0F4C5C" opacity="0.35"/>
+              <path d="M37 20 L23 23.5 L19 20 L23 16.5 Z" fill="#0F4C5C" opacity="0.55"/>
+              <path d="M3 20 L17 23.5 L21 20 L17 16.5 Z" fill="#0F4C5C" opacity="0.55"/>
+              <circle cx="20" cy="20" r="2.5" fill="#F4845F"/>
+            </svg>
+            <span style="font-family:var(--font-display);font-size:1.375rem;font-weight:600;color:var(--teal-800);">CarGyaan</span>
+          </div>
+        </div>
+        <p style="font-size:0.875rem;color:var(--color-text-secondary);margin-top:var(--space-3);line-height:1.6;">Always maintain a minimum clear space equal to the height of the compass mark on all sides. No other graphic elements, text, or imagery should appear within this zone.</p>
+      </div>
+
+      <!-- Logo don'ts -->
+      <p style="font-size:0.75rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--color-text-tertiary);margin-bottom:var(--space-3);">Logo Don'ts</p>
+      <div class="dont-grid">
+        <div class="dont-item">
+          <p class="dont-item-x">✕</p>
+          <p>Do not recolor the compass mark to any color other than the approved brand palette</p>
+        </div>
+        <div class="dont-item">
+          <p class="dont-item-x">✕</p>
+          <p>Do not use the wordmark without the compass mark in any primary brand context</p>
+        </div>
+        <div class="dont-item">
+          <p class="dont-item-x">✕</p>
+          <p>Do not stretch, skew, rotate, or distort the logo in any direction</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COLOR -->
+  <section class="section" id="color">
+    <div class="container">
+      <p class="section-label">03 — Color</p>
+      <h2 class="section-title">Color System</h2>
+      <p class="section-desc">Three primary colors. Each chosen for a reason. Deep Teal establishes trust. Soft Coral brings warmth and action. Off White creates breathing room.</p>
+
+      <!-- Primary swatches -->
+      <div class="primary-colors">
+        <div class="primary-color-card">
+          <div class="primary-color-swatch" style="background:#0F4C5C;"></div>
+          <div class="primary-color-info">
+            <p class="primary-color-name">Deep Teal</p>
+            <p class="primary-color-role">Primary Brand Color · 60%</p>
+            <p class="primary-color-hex">#0F4C5C · hsl(195,73%,21%)</p>
+          </div>
+        </div>
+        <div class="primary-color-card">
+          <div class="primary-color-swatch" style="background:#F4845F;"></div>
+          <div class="primary-color-info">
+            <p class="primary-color-name">Soft Coral</p>
+            <p class="primary-color-role">Accent · CTA · 10%</p>
+            <p class="primary-color-hex">#F4845F · hsl(18,87%,67%)</p>
+          </div>
+        </div>
+        <div class="primary-color-card">
+          <div class="primary-color-swatch" style="background:#F7F5F2;border:1px solid #EDE9E3;"></div>
+          <div class="primary-color-info">
+            <p class="primary-color-name">Off White</p>
+            <p class="primary-color-role">Background · Surface · 30%</p>
+            <p class="primary-color-hex">#F7F5F2 · hsl(36,20%,96%)</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Teal scale -->
+      <div class="color-family">
+        <p class="color-family-name">Teal Scale</p>
+        <div class="color-swatches">
+          <div class="color-swatch" style="background:#F0FAFB;"><span class="color-swatch-label" style="color:#0F4C5C;">50</span></div>
+          <div class="color-swatch" style="background:#D4EEF3;"><span class="color-swatch-label" style="color:#0F4C5C;">100</span></div>
+          <div class="color-swatch" style="background:#A9DCE7;"><span class="color-swatch-label" style="color:#0F4C5C;">200</span></div>
+          <div class="color-swatch" style="background:#7ECBDB;"><span class="color-swatch-label" style="color:#0A2E37;">300</span></div>
+          <div class="color-swatch" style="background:#53B9CF;"><span class="color-swatch-label" style="color:#0A2E37;">400</span></div>
+          <div class="color-swatch" style="background:#28A8C3;"><span class="color-swatch-label" style="color:white;">500</span></div>
+          <div class="color-swatch" style="background:#1A8AA3;"><span class="color-swatch-label" style="color:white;">600</span></div>
+          <div class="color-swatch" style="background:#156B80;"><span class="color-swatch-label" style="color:white;">700</span></div>
+          <div class="color-swatch" style="background:#0F4C5C;outline:2px solid rgba(255,255,255,0.3);"><span class="color-swatch-label" style="color:white;">800 ★</span></div>
+          <div class="color-swatch" style="background:#0A2E37;"><span class="color-swatch-label" style="color:white;">900</span></div>
+        </div>
+      </div>
+
+      <!-- Coral scale -->
+      <div class="color-family">
+        <p class="color-family-name">Coral Scale</p>
+        <div class="color-swatches">
+          <div class="color-swatch" style="background:#FEF3F0;"><span class="color-swatch-label" style="color:#8C2E12;">50</span></div>
+          <div class="color-swatch" style="background:#FDE4DC;"><span class="color-swatch-label" style="color:#8C2E12;">100</span></div>
+          <div class="color-swatch" style="background:#FCC8B9;"><span class="color-swatch-label" style="color:#8C2E12;">200</span></div>
+          <div class="color-swatch" style="background:#F9AE96;"><span class="color-swatch-label" style="color:#8C2E12;">300</span></div>
+          <div class="color-swatch" style="background:#F79473;"><span class="color-swatch-label" style="color:white;">400</span></div>
+          <div class="color-swatch" style="background:#F4845F;outline:2px solid rgba(255,255,255,0.3);"><span class="color-swatch-label" style="color:white;">500 ★</span></div>
+          <div class="color-swatch" style="background:#E8673D;"><span class="color-swatch-label" style="color:white;">600</span></div>
+          <div class="color-swatch" style="background:#D44F27;"><span class="color-swatch-label" style="color:white;">700</span></div>
+          <div class="color-swatch" style="background:#B03D1C;"><span class="color-swatch-label" style="color:white;">800</span></div>
+          <div class="color-swatch" style="background:#8C2E12;"><span class="color-swatch-label" style="color:white;">900</span></div>
+        </div>
+      </div>
+
+      <!-- Neutral scale -->
+      <div class="color-family">
+        <p class="color-family-name">Neutral Scale (Warm)</p>
+        <div class="color-swatches">
+          <div class="color-swatch" style="background:#F7F5F2;outline:2px solid rgba(0,0,0,0.1);"><span class="color-swatch-label" style="color:#4F4740;">50 ★</span></div>
+          <div class="color-swatch" style="background:#EDE9E3;"><span class="color-swatch-label" style="color:#4F4740;">100</span></div>
+          <div class="color-swatch" style="background:#D8D2C9;"><span class="color-swatch-label" style="color:#4F4740;">200</span></div>
+          <div class="color-swatch" style="background:#C0B8AC;"><span class="color-swatch-label" style="color:#342F2B;">300</span></div>
+          <div class="color-swatch" style="background:#A89E90;"><span class="color-swatch-label" style="color:white;">400</span></div>
+          <div class="color-swatch" style="background:#8A7F72;"><span class="color-swatch-label" style="color:white;">500</span></div>
+          <div class="color-swatch" style="background:#6B6157;"><span class="color-swatch-label" style="color:white;">600</span></div>
+          <div class="color-swatch" style="background:#4F4740;"><span class="color-swatch-label" style="color:white;">700</span></div>
+          <div class="color-swatch" style="background:#342F2B;"><span class="color-swatch-label" style="color:white;">800</span></div>
+          <div class="color-swatch" style="background:#1A1714;"><span class="color-swatch-label" style="color:white;">900</span></div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- Usage rules -->
+      <p style="font-size:0.75rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--color-text-tertiary);margin-bottom:var(--space-3);">Color Usage Rules</p>
+      <div class="usage-rule">
+        <div class="usage-rule-bar" style="background:var(--teal-800);"></div>
+        <div class="usage-rule-content">
+          <p class="usage-rule-title">Deep Teal — 60% Dominant</p>
+          <p class="usage-rule-desc">Use for all primary UI: navbar, headers, primary buttons, icons, borders, section dividers. This is the visual voice of CarGyaan.</p>
+        </div>
+      </div>
+      <div class="usage-rule">
+        <div class="usage-rule-bar" style="background:var(--coral-500);"></div>
+        <div class="usage-rule-content">
+          <p class="usage-rule-title">Soft Coral — 10% Accent</p>
+          <p class="usage-rule-desc">Reserved for primary CTA buttons, booking confirmation, compass center dot, and success moments. Use sparingly — it should always feel like a signal, not noise.</p>
+        </div>
+      </div>
+      <div class="usage-rule">
+        <div class="usage-rule-bar" style="background:var(--neutral-200);"></div>
+        <div class="usage-rule-content">
+          <p class="usage-rule-title">Off White — 30% Background</p>
+          <p class="usage-rule-desc">Page background is always #F7F5F2 (not pure white). Card surfaces use #FFFFFF or #FAFAF8. This warmth prevents the clinical feel of blue-white auto platforms.</p>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- Contrast table -->
+      <p style="font-size:0.75rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--color-text-tertiary);margin-bottom:var(--space-1);">Accessibility — WCAG Contrast Ratios</p>
+      <p style="font-size:0.875rem;color:var(--color-text-secondary);margin-bottom:var(--space-3);line-height:1.6;">AA requires 4.5:1 for body text, 3:1 for large text (18px+ or 14px+ bold). AAA requires 7:1. Never use Soft Coral with white text — it fails at 2.5:1.</p>
+      <div style="background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-lg);overflow:hidden;">
+        <table class="contrast-table">
+          <thead>
+            <tr>
+              <th>Text</th>
+              <th>Background</th>
+              <th>Ratio</th>
+              <th>Result</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="contrast-swatch" style="background:#FFFFFF;"></span>White</td>
+              <td><span class="contrast-swatch" style="background:#0F4C5C;"></span>Teal-800 · #0F4C5C</td>
+              <td>9.5 : 1</td>
+              <td><span class="contrast-pass">✓ AAA</span></td>
+            </tr>
+            <tr>
+              <td><span class="contrast-swatch" style="background:#0F4C5C;border-color:rgba(0,0,0,0.15);"></span>Teal-800</td>
+              <td><span class="contrast-swatch" style="background:#FFFFFF;"></span>White · #FFFFFF</td>
+              <td>9.5 : 1</td>
+              <td><span class="contrast-pass">✓ AAA</span></td>
+            </tr>
+            <tr>
+              <td><span class="contrast-swatch" style="background:#0A2E37;border-color:rgba(0,0,0,0.15);"></span>Teal-900 · Primary text</td>
+              <td><span class="contrast-swatch" style="background:#FFFFFF;"></span>White · #FFFFFF</td>
+              <td>14.4 : 1</td>
+              <td><span class="contrast-pass">✓ AAA</span></td>
+            </tr>
+            <tr>
+              <td><span class="contrast-swatch" style="background:#4A6670;border-color:rgba(0,0,0,0.15);"></span>Text-secondary · #4A6670</td>
+              <td><span class="contrast-swatch" style="background:#FFFFFF;"></span>White · #FFFFFF</td>
+              <td>6.1 : 1</td>
+              <td><span class="contrast-pass">✓ AA</span></td>
+            </tr>
+            <tr style="background:var(--teal-50);">
+              <td><span class="contrast-swatch" style="background:#0A2E37;border-color:rgba(0,0,0,0.15);"></span>Teal-900 · <code style="font-size:0.75rem;">--color-cta-text</code></td>
+              <td><span class="contrast-swatch" style="background:#F4845F;"></span>Coral-500 · #F4845F</td>
+              <td>5.7 : 1</td>
+              <td><span class="contrast-pass">✓ AA</span> — CTA button</td>
+            </tr>
+            <tr style="background:var(--coral-50);">
+              <td><span class="contrast-swatch" style="background:#FFFFFF;"></span>White</td>
+              <td><span class="contrast-swatch" style="background:#F4845F;"></span>Coral-500 · #F4845F</td>
+              <td>2.5 : 1</td>
+              <td><span class="contrast-fail">✗ FAIL</span> — never use</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TYPOGRAPHY -->
+  <section class="section" id="type">
+    <div class="container">
+      <p class="section-label">04 — Typography</p>
+      <h2 class="section-title">Typography System</h2>
+      <p class="section-desc">Fraunces for display — warm, human, memorable. DM Sans for body — clean, readable, modern. The knowledgeable friend speaks clearly and with character.</p>
+
+      <!-- Font specimens -->
+      <div class="type-specimen">
+        <div class="type-specimen-meta">
+          <span class="type-specimen-name">Fraunces — Display Font</span>
+          <span class="type-specimen-details">Variable · 9–144pt · Google Fonts</span>
+        </div>
+        <p style="font-family:var(--font-display);font-size:clamp(2rem,6vw,3.5rem);font-weight:600;line-height:1.1;letter-spacing:-0.03em;color:var(--color-text-primary);margin-bottom:var(--space-2);">Find Your Next Car.<br/><em style="color:var(--coral-600);">One Dealer. No Spam.</em></p>
+        <p style="font-family:var(--font-display);font-size:1rem;font-weight:300;font-style:italic;color:var(--color-text-secondary);">Light Italic — for subheadings and pull quotes</p>
+        <p style="font-family:var(--font-display);font-size:1rem;font-weight:400;color:var(--color-text-secondary);margin-top:4px;">Regular — for variant names and card titles</p>
+        <p style="font-family:var(--font-display);font-size:1rem;font-weight:600;color:var(--color-text-primary);margin-top:4px;">SemiBold — for section headings and page titles</p>
+      </div>
+
+      <div class="type-specimen">
+        <div class="type-specimen-meta">
+          <span class="type-specimen-name">DM Sans — Body Font</span>
+          <span class="type-specimen-details">Variable · 9–40pt · Google Fonts</span>
+        </div>
+        <p style="font-family:var(--font-body);font-size:1rem;line-height:1.7;color:var(--color-text-secondary);margin-bottom:var(--space-2);max-width:560px;">Browse every major brand. Shortlist what you love. Book a visit — and only one verified dealer will contact you. That's our promise, and we hold it.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:var(--space-3);margin-top:var(--space-2);">
+          <span style="font-family:var(--font-body);font-size:0.875rem;font-weight:300;">Light 300</span>
+          <span style="font-family:var(--font-body);font-size:0.875rem;font-weight:400;">Regular 400</span>
+          <span style="font-family:var(--font-body);font-size:0.875rem;font-weight:500;">Medium 500</span>
+          <span style="font-family:var(--font-body);font-size:0.875rem;font-weight:600;">SemiBold 600</span>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- Type scale -->
+      <p style="font-size:0.75rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--color-text-tertiary);margin-bottom:var(--space-3);">Type Scale</p>
+      <div style="padding:var(--space-4);background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-lg);">
+        <div class="type-scale-row">
+          <div class="type-scale-meta"><p class="type-scale-label">Hero</p><p class="type-scale-size">clamp(3rem,8vw,5.5rem)</p></div>
+          <p class="type-scale-sample" style="font-family:var(--font-display);font-size:clamp(2rem,5vw,3.5rem);font-weight:600;line-height:1.05;letter-spacing:-0.03em;">CarGyaan</p>
+        </div>
+        <div class="type-scale-row">
+          <div class="type-scale-meta"><p class="type-scale-label">H1</p><p class="type-scale-size">clamp(2rem,5vw,3rem)</p></div>
+          <p class="type-scale-sample" style="font-family:var(--font-display);font-size:clamp(1.75rem,4vw,2.5rem);font-weight:600;line-height:1.1;letter-spacing:-0.025em;">Find Your Next Car</p>
+        </div>
+        <div class="type-scale-row">
+          <div class="type-scale-meta"><p class="type-scale-label">H2</p><p class="type-scale-size">clamp(1.5rem,3vw,2rem)</p></div>
+          <p class="type-scale-sample" style="font-family:var(--font-display);font-size:clamp(1.25rem,3vw,1.75rem);font-weight:600;line-height:1.2;letter-spacing:-0.02em;">Popular Right Now</p>
+        </div>
+        <div class="type-scale-row">
+          <div class="type-scale-meta"><p class="type-scale-label">H3</p><p class="type-scale-size">1.25rem</p></div>
+          <p class="type-scale-sample" style="font-family:var(--font-display);font-size:1.25rem;font-weight:600;line-height:1.3;">Hyundai Creta</p>
+        </div>
+        <div class="type-scale-row">
+          <div class="type-scale-meta"><p class="type-scale-label">Large Body</p><p class="type-scale-size">1.0625rem</p></div>
+          <p class="type-scale-sample" style="font-family:var(--font-body);font-size:1.0625rem;font-weight:400;line-height:1.65;color:var(--color-text-secondary);">One verified dealer will contact you to confirm.</p>
+        </div>
+        <div class="type-scale-row">
+          <div class="type-scale-meta"><p class="type-scale-label">Body</p><p class="type-scale-size">1rem</p></div>
+          <p class="type-scale-sample" style="font-family:var(--font-body);font-size:1rem;font-weight:400;line-height:1.65;color:var(--color-text-secondary);">Browse freely. No login required. No pressure.</p>
+        </div>
+        <div class="type-scale-row">
+          <div class="type-scale-meta"><p class="type-scale-label">Small</p><p class="type-scale-size">0.875rem</p></div>
+          <p class="type-scale-sample" style="font-family:var(--font-body);font-size:0.875rem;color:var(--color-text-secondary);">Ex-showroom price, Pune. On-road price may vary.</p>
+        </div>
+        <div class="type-scale-row">
+          <div class="type-scale-meta"><p class="type-scale-label">Caption / Label</p><p class="type-scale-size">0.6875rem</p></div>
+          <p class="type-scale-sample" style="font-family:var(--font-body);font-size:0.6875rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--color-text-tertiary);">Fuel Type · Manual · 5 Seats</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPACING -->
+  <section class="section" id="spacing">
+    <div class="container">
+      <p class="section-label">05 — Spacing</p>
+      <h2 class="section-title">Spacing System</h2>
+      <p class="section-desc">All spacing uses an 8px base grid. Every margin, padding, and gap is a multiple of 8. Consistency creates rhythm; rhythm creates trust.</p>
+
+      <div style="padding:var(--space-4);background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-lg);">
+        <div class="spacing-row">
+          <div class="spacing-visual" style="width:8px;"></div>
+          <div class="spacing-meta">
+            <span class="spacing-token">--space-1</span>
+            <span class="spacing-value">0.5rem · 8px</span>
+            <span style="font-size:0.8125rem;color:var(--color-text-tertiary);">Icon gaps, tight label spacing</span>
+          </div>
+        </div>
+        <div class="spacing-row">
+          <div class="spacing-visual" style="width:16px;"></div>
+          <div class="spacing-meta">
+            <span class="spacing-token">--space-2</span>
+            <span class="spacing-value">1rem · 16px</span>
+            <span style="font-size:0.8125rem;color:var(--color-text-tertiary);">Card body padding, nav gaps</span>
+          </div>
+        </div>
+        <div class="spacing-row">
+          <div class="spacing-visual" style="width:24px;"></div>
+          <div class="spacing-meta">
+            <span class="spacing-token">--space-3</span>
+            <span class="spacing-value">1.5rem · 24px</span>
+            <span style="font-size:0.8125rem;color:var(--color-text-tertiary);">Card padding, grid gaps</span>
+          </div>
+        </div>
+        <div class="spacing-row">
+          <div class="spacing-visual" style="width:32px;"></div>
+          <div class="spacing-meta">
+            <span class="spacing-token">--space-4</span>
+            <span class="spacing-value">2rem · 32px</span>
+            <span style="font-size:0.8125rem;color:var(--color-text-tertiary);">Section padding horizontal, large card padding</span>
+          </div>
+        </div>
+        <div class="spacing-row">
+          <div class="spacing-visual" style="width:48px;"></div>
+          <div class="spacing-meta">
+            <span class="spacing-token">--space-6</span>
+            <span class="spacing-value">3rem · 48px</span>
+            <span style="font-size:0.8125rem;color:var(--color-text-tertiary);">Between content groups</span>
+          </div>
+        </div>
+        <div class="spacing-row">
+          <div class="spacing-visual" style="width:64px;"></div>
+          <div class="spacing-meta">
+            <span class="spacing-token">--space-8</span>
+            <span class="spacing-value">4rem · 64px</span>
+            <span style="font-size:0.8125rem;color:var(--color-text-tertiary);">Major section separations</span>
+          </div>
+        </div>
+        <div class="spacing-row">
+          <div class="spacing-visual" style="width:96px;"></div>
+          <div class="spacing-meta">
+            <span class="spacing-token">--space-12</span>
+            <span class="spacing-value">6rem · 96px</span>
+            <span style="font-size:0.8125rem;color:var(--color-text-tertiary);">Section vertical padding</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SHAPE -->
+  <section class="section" id="shape">
+    <div class="container">
+      <p class="section-label">06 — Shape</p>
+      <h2 class="section-title">Corner Radius System</h2>
+      <p class="section-desc">Medium corners throughout. Approachable but not casual. The radius of a ₹12L decision.</p>
+
+      <div class="radius-grid">
+        <div class="radius-item">
+          <div class="radius-demo" style="border-radius:4px;"></div>
+          <p class="radius-name">Small</p>
+          <p class="radius-value">4px</p>
+          <p class="radius-use">Input borders, table cells</p>
+        </div>
+        <div class="radius-item">
+          <div class="radius-demo" style="border-radius:8px;background:var(--teal-200);border-color:var(--teal-400);"></div>
+          <p class="radius-name" style="color:var(--teal-800);">Medium ★</p>
+          <p class="radius-value" style="color:var(--teal-600);">8px</p>
+          <p class="radius-use">Buttons, cards, inputs</p>
+        </div>
+        <div class="radius-item">
+          <div class="radius-demo" style="border-radius:12px;"></div>
+          <p class="radius-name">Large</p>
+          <p class="radius-value">12px</p>
+          <p class="radius-use">Feature cards, modals</p>
+        </div>
+        <div class="radius-item">
+          <div class="radius-demo" style="border-radius:16px;"></div>
+          <p class="radius-name">XL</p>
+          <p class="radius-value">16px</p>
+          <p class="radius-use">Hero panels, page sections</p>
+        </div>
+        <div class="radius-item">
+          <div class="radius-demo" style="border-radius:9999px;"></div>
+          <p class="radius-name">Pill</p>
+          <p class="radius-value">9999px</p>
+          <p class="radius-use">Badges, tags only</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ICONS -->
+  <section class="section" id="icons">
+    <div class="container">
+      <p class="section-label">07 — Icons</p>
+      <h2 class="section-title">Iconography</h2>
+      <p class="section-desc">Line icons, 2px stroke, teal. Clean and precise — the knowledgeable friend doesn't over-explain. Use Lucide Icons as the single icon library.</p>
+
+      <div class="icon-grid" style="margin-bottom:var(--space-4);">
+        <!-- Search -->
+        <div class="icon-item">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          <span class="icon-item-label">Search</span>
+        </div>
+        <!-- Heart -->
+        <div class="icon-item">
+          <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          <span class="icon-item-label">Shortlist</span>
+        </div>
+        <!-- Shield -->
+        <div class="icon-item">
+          <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <span class="icon-item-label">Trust</span>
+        </div>
+        <!-- Calendar -->
+        <div class="icon-item">
+          <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          <span class="icon-item-label">Book Visit</span>
+        </div>
+        <!-- Fuel -->
+        <div class="icon-item">
+          <svg viewBox="0 0 24 24"><path d="M3 22V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v7.5"/><path d="M18.5 8.5c.83.83.5 2.5-.5 3.5"/><path d="M17 22V13.5c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5V16a2 2 0 0 1-2 2h-.5"/><line x1="3" y1="22" x2="21" y2="22"/></svg>
+          <span class="icon-item-label">Fuel Type</span>
+        </div>
+        <!-- Zap -->
+        <div class="icon-item">
+          <svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          <span class="icon-item-label">Transmission</span>
+        </div>
+        <!-- Users -->
+        <div class="icon-item">
+          <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span class="icon-item-label">Seating</span>
+        </div>
+        <!-- Check circle -->
+        <div class="icon-item">
+          <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          <span class="icon-item-label">Confirmed</span>
+        </div>
+      </div>
+
+      <div class="icon-rules">
+        <div class="icon-rule do">
+          <p class="icon-rule-tag">Do</p>
+          <p>Use 2px stroke weight consistently. Keep stroke-linecap and stroke-linejoin as round. Use teal-800 for primary icons, teal-400 for secondary, coral-500 for CTAs and alerts.</p>
+        </div>
+        <div class="icon-rule dont">
+          <p class="icon-rule-tag">Don't</p>
+          <p>Never mix Lucide with other icon sets. Never use filled icons alongside line icons. Never use icons smaller than 16×16px. Never use icons in pure black.</p>
+        </div>
+      </div>
+
+      <div style="margin-top:var(--space-3);padding:var(--space-4);background:var(--teal-50);border:1px solid var(--teal-200);border-radius:var(--radius-lg);">
+        <p style="font-size:0.75rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--teal-700);margin-bottom:var(--space-2);">Accessibility — Icon-Only Buttons</p>
+        <p style="font-size:0.875rem;color:var(--color-text-secondary);line-height:1.6;margin-bottom:var(--space-3);">When a button contains only an icon and no visible text — save, close, share — two rules apply without exception. The button needs an <code style="font-size:0.8125rem;background:var(--teal-100);padding:1px 5px;border-radius:3px;">aria-label</code> so screen readers announce its purpose. The SVG inside needs <code style="font-size:0.8125rem;background:var(--teal-100);padding:1px 5px;border-radius:3px;">aria-hidden="true"</code> so the screen reader ignores the raw path data. Minimum touch target is 44×44px on all interactive icons.</p>
+        <pre style="background:var(--teal-900);color:var(--teal-100);padding:var(--space-3);border-radius:var(--radius-md);font-size:0.8125rem;line-height:1.7;overflow-x:auto;"><code>&lt;!-- Correct pattern for every icon-only button --&gt;
+&lt;button aria-label="Save to shortlist"&gt;
+  &lt;svg aria-hidden="true" focusable="false"
+       width="20" height="20" viewBox="0 0 24 24"
+       fill="none" stroke="currentColor"
+       stroke-width="2" stroke-linecap="round"
+       stroke-linejoin="round"&gt;
+    &lt;path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 ..." /&gt;
+  &lt;/svg&gt;
+&lt;/button&gt;
+
+&lt;!-- When icon accompanies visible text — hide from screen reader --&gt;
+&lt;button&gt;
+  &lt;svg aria-hidden="true" focusable="false" ...&gt;...&lt;/svg&gt;
+  Book a Free Visit
+&lt;/button&gt;</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- IMAGERY -->
+  <section class="section" id="imagery">
+    <div class="container">
+      <p class="section-label">08 — Imagery</p>
+      <h2 class="section-title">Imagery Direction</h2>
+      <p class="section-desc">Two distinct photography styles. Each used in its own context. Never mixed on the same surface.</p>
+
+      <div class="imagery-grid">
+        <div class="imagery-card car-photo">
+          <div class="imagery-preview" style="background:var(--teal-50);">
+            <div style="text-align:center;">
+              <div style="width:140px;height:60px;background:var(--teal-200);border-radius:8px;margin:0 auto 8px;display:flex;align-items:center;justify-content:center;">
+                <svg width="80" height="32" viewBox="0 0 80 32" fill="none">
+                  <rect x="8" y="16" width="64" height="12" rx="6" fill="#0F4C5C" opacity="0.3"/>
+                  <rect x="16" y="8" width="48" height="16" rx="4" fill="#0F4C5C" opacity="0.5"/>
+                  <circle cx="20" cy="28" r="4" fill="#0F4C5C" opacity="0.7"/>
+                  <circle cx="60" cy="28" r="4" fill="#0F4C5C" opacity="0.7"/>
+                </svg>
+              </div>
+              <p style="font-size:0.6875rem;color:var(--teal-500);">Clean · Light Background · Product Focus</p>
+            </div>
+          </div>
+          <div class="imagery-info">
+            <p class="imagery-tag" style="color:var(--teal-700);">Style A — Car Photography</p>
+            <p class="imagery-rule">Used on: Vehicle cards, detail pages, search results. Well-lit, neutral/white background, car centred and fully visible. No lifestyle context. Buyer evaluates the product clearly.</p>
+          </div>
+        </div>
+        <div class="imagery-card people-photo">
+          <div class="imagery-preview" style="background:var(--coral-50);">
+            <div style="text-align:center;">
+              <div style="display:flex;gap:8px;align-items:flex-end;justify-content:center;margin-bottom:8px;">
+                <div style="width:32px;height:48px;background:var(--coral-200);border-radius:8px 8px 0 0;"></div>
+                <div style="width:32px;height:56px;background:var(--coral-300);border-radius:8px 8px 0 0;"></div>
+                <div style="width:32px;height:40px;background:var(--coral-200);border-radius:8px 8px 0 0;"></div>
+              </div>
+              <p style="font-size:0.6875rem;color:var(--coral-600);">Real People · Candid · Indian Context</p>
+            </div>
+          </div>
+          <div class="imagery-info">
+            <p class="imagery-tag" style="color:var(--coral-700);">Style B — People Photography</p>
+            <p class="imagery-rule">Used on: Homepage hero, How It Works, trust sections. Real Indian buyers — families at showrooms, a buyer inspecting a car, a confident handshake. Not models. Not staged. Warm, natural light.</p>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:var(--space-4);padding:var(--space-4);background:var(--teal-50);border:1px solid var(--teal-200);border-radius:var(--radius-lg);">
+        <p style="font-size:0.875rem;font-weight:600;color:var(--teal-800);margin-bottom:6px;">Photography Checklist</p>
+        <ul style="font-size:0.875rem;color:var(--color-text-secondary);line-height:2;list-style:none;padding:0;">
+          <li>✓ Indian faces and contexts — never Western stock imagery</li>
+          <li>✓ Natural, warm light — never harsh flash or sterile studio</li>
+          <li>✓ No forced smiles — genuine, relaxed expressions</li>
+          <li>✓ Diverse representation — cities, age groups, family structures</li>
+          <li>✓ Cars always clean, fully visible, no motion blur</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- VOICE & TONE -->
+  <section class="section" id="voice">
+    <div class="container">
+      <p class="section-label">09 — Voice & Tone</p>
+      <h2 class="section-title">Voice & Tone</h2>
+      <p class="section-desc">CarGyaan speaks like the knowledgeable friend — warm and direct. Respects the buyer's intelligence. Never salesy, never cold, never casual about a large decision.</p>
+
+      <div class="principle-grid">
+        <div class="principle-card">
+          <div class="principle-number">1</div>
+          <p class="principle-title">Warm but direct</p>
+          <p class="principle-desc">Get to the point. No fluff. But always with a human touch. The friend who gives you the real answer, not the polished one.</p>
+        </div>
+        <div class="principle-card">
+          <div class="principle-number">2</div>
+          <p class="principle-title">Trust through specificity</p>
+          <p class="principle-desc">"One dealer will contact you" — not "a representative may reach out." Specificity signals honesty. Vagueness erodes trust.</p>
+        </div>
+        <div class="principle-card">
+          <div class="principle-number">3</div>
+          <p class="principle-title">Respect the decision</p>
+          <p class="principle-desc">A car is one of the biggest purchases in a person's life. Never rush them. Never create false urgency. Language should reflect the weight of the moment.</p>
+        </div>
+        <div class="principle-card">
+          <div class="principle-number">4</div>
+          <p class="principle-title">Promise, then prove</p>
+          <p class="principle-desc">State the promise clearly. Then reinforce it at every step. The "one dealer" promise appears in the hero, the detail page, the booking form, and the confirmation.</p>
+        </div>
+      </div>
+
+      <div class="copy-examples">
+        <div class="copy-example">
+          <p class="copy-context">CTA Buttons</p>
+          <div class="copy-pair">
+            <div class="copy-item do"><p class="copy-tag">Do</p><p class="copy-text">Book a Free Visit</p></div>
+            <div class="copy-item dont"><p class="copy-tag">Don't</p><p class="copy-text">Submit Enquiry Now!</p></div>
+          </div>
+        </div>
+        <div class="copy-example">
+          <p class="copy-context">Booking Confirmation</p>
+          <div class="copy-pair">
+            <div class="copy-item do"><p class="copy-tag">Do</p><p class="copy-text">Done. One dealer will call you to confirm your visit.</p></div>
+            <div class="copy-item dont"><p class="copy-tag">Don't</p><p class="copy-text">Your enquiry has been submitted successfully!</p></div>
+          </div>
+        </div>
+        <div class="copy-example">
+          <p class="copy-context">Empty Shortlist State</p>
+          <div class="copy-pair">
+            <div class="copy-item do"><p class="copy-tag">Do</p><p class="copy-text">No cars saved yet. Start browsing — no pressure.</p></div>
+            <div class="copy-item dont"><p class="copy-tag">Don't</p><p class="copy-text">Your shortlist is empty. Add items to get started.</p></div>
+          </div>
+        </div>
+        <div class="copy-example">
+          <p class="copy-context">Error State</p>
+          <div class="copy-pair">
+            <div class="copy-item do"><p class="copy-tag">Do</p><p class="copy-text">Something went wrong. Try again and we'll sort it.</p></div>
+            <div class="copy-item dont"><p class="copy-tag">Don't</p><p class="copy-text">Error 500: Internal server failure.</p></div>
+          </div>
+        </div>
+        <div class="copy-example">
+          <p class="copy-context">Waitlist (City Not Covered)</p>
+          <div class="copy-pair">
+            <div class="copy-item do"><p class="copy-tag">Do</p><p class="copy-text">We're coming to Mumbai soon. We've saved your details — you'll be first to know.</p></div>
+            <div class="copy-item dont"><p class="copy-tag">Don't</p><p class="copy-text">Service not available in your area.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPONENTS -->
+  <section class="section" id="components">
+    <div class="container">
+      <p class="section-label">10 — Components</p>
+      <h2 class="section-title">Core Components</h2>
+      <p class="section-desc">Every component is built from the token system. Never hardcode colors, spacing, or radii.</p>
+
+      <!-- Buttons -->
+      <div class="component-showcase">
+        <p class="component-title">Buttons</p>
+        <div class="btn-row" style="margin-bottom:var(--space-3);">
+          <button class="btn btn-primary">Book a Free Visit</button>
+          <button class="btn btn-secondary">Browse Cars</button>
+          <button class="btn btn-cta">Confirm Booking</button>
+          <button class="btn btn-ghost">Learn More</button>
+        </div>
+        <div class="btn-row" style="margin-bottom:var(--space-3);">
+          <button class="btn btn-primary btn-sm">Small Primary</button>
+          <button class="btn btn-secondary btn-sm">Small Secondary</button>
+          <button class="btn btn-cta btn-sm">Small CTA</button>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-primary btn-lg">Large — Book a Free Visit →</button>
+          <button class="btn btn-primary btn-disabled" disabled>Disabled</button>
+        </div>
+      </div>
+
+      <!-- Promise Badge -->
+      <div class="component-showcase">
+        <p class="component-title">Dealer Promise Badge</p>
+        <p style="font-size:0.875rem;color:var(--color-text-secondary);margin-bottom:var(--space-3);">Appears on: Hero, car detail pages, booking form. The most important trust signal on the platform.</p>
+        <div style="display:flex;flex-direction:column;gap:var(--space-2);">
+          <div class="promise-badge">
+            <svg class="promise-icon" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+            <span class="promise-text">One dealer will contact you. No spam. Ever.</span>
+          </div>
+          <div class="promise-badge" style="background:var(--teal-800);border-color:var(--teal-700);">
+            <svg class="promise-icon" style="stroke:var(--teal-200);" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+            <span class="promise-text" style="color:var(--teal-100);">One dealer will contact you. No spam. Ever.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Badges -->
+      <div class="component-showcase">
+        <p class="component-title">Badges & Tags</p>
+        <div style="display:flex;flex-wrap:wrap;gap:var(--space-2);">
+          <span class="badge badge-teal"><span class="badge-dot"></span>Popular</span>
+          <span class="badge badge-coral"><span class="badge-dot"></span>New Launch</span>
+          <span class="badge badge-neutral">Manual</span>
+          <span class="badge badge-neutral">Petrol</span>
+          <span class="badge badge-success"><span class="badge-dot"></span>Booking Confirmed</span>
+          <span class="badge badge-teal">SUV</span>
+          <span class="badge badge-coral">Limited Stock</span>
+        </div>
+      </div>
+
+      <!-- Vehicle Card -->
+      <div class="component-showcase">
+        <p class="component-title">Vehicle Card</p>
+        <div style="display:flex;flex-wrap:wrap;gap:var(--space-4);">
+          <div class="vehicle-card">
+            <div class="vehicle-card-img">
+              <svg width="120" height="48" viewBox="0 0 120 48" fill="none">
+                <rect x="12" y="24" width="96" height="18" rx="9" fill="#A9DCE7" opacity="0.6"/>
+                <rect x="24" y="12" width="72" height="24" rx="6" fill="#7ECBDB" opacity="0.8"/>
+                <circle cx="32" cy="42" r="6" fill="#0F4C5C" opacity="0.7"/>
+                <circle cx="88" cy="42" r="6" fill="#0F4C5C" opacity="0.7"/>
+              </svg>
+              <span class="vehicle-card-badge"><span class="badge badge-teal"><span class="badge-dot"></span>Popular</span></span>
+              <span class="vehicle-card-save">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              </span>
+            </div>
+            <div class="vehicle-card-body">
+              <p class="vehicle-card-brand">Hyundai</p>
+              <p class="vehicle-card-name">Creta <span style="font-weight:400;color:var(--color-text-tertiary);font-size:0.875rem;">E</span></p>
+              <p class="vehicle-card-price">₹11.00 L <span>ex-showroom</span></p>
+              <div class="vehicle-card-meta">
+                <span class="vehicle-card-tag">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 22V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v7.5"/><line x1="3" y1="22" x2="21" y2="22"/></svg>
+                  Petrol
+                </span>
+                <span class="vehicle-card-tag">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                  Manual
+                </span>
+                <span class="vehicle-card-tag">16.8 kmpl</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Form Inputs -->
+      <div class="component-showcase">
+        <p class="component-title">Form Inputs</p>
+        <div style="display:flex;flex-wrap:wrap;gap:var(--space-4);">
+          <div class="input-group">
+            <label class="input-label">Full Name</label>
+            <input class="input-field" type="text" placeholder="Rahul Sharma" />
+            <span class="input-hint">As per your ID</span>
+          </div>
+          <div class="input-group">
+            <label class="input-label">Mobile Number</label>
+            <input class="input-field" type="tel" placeholder="9876543210" />
+            <span class="input-hint">10-digit Indian number</span>
+          </div>
+          <div class="input-group input-error">
+            <label class="input-label">Email Address</label>
+            <input class="input-field" type="email" placeholder="rahul@example.com" value="invalid-email" />
+            <span class="input-hint">Enter a valid email address</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Grid System -->
+      <div class="component-showcase">
+        <p class="component-title">Layout Grid System</p>
+        <div style="padding:var(--space-1) 0 var(--space-3);">
+          <div class="grid-spec-row">
+            <span class="grid-spec-label">Max width</span>
+            <span class="grid-spec-value">960px</span>
+            <span class="grid-spec-note">Container never exceeds this. Centered with auto margins.</span>
+          </div>
+          <div class="grid-spec-row">
+            <span class="grid-spec-label">Gutter</span>
+            <span class="grid-spec-value">var(--space-4) · 32px</span>
+            <span class="grid-spec-note">Horizontal page padding on all breakpoints.</span>
+          </div>
+          <div class="grid-spec-row">
+            <span class="grid-spec-label">Card gap</span>
+            <span class="grid-spec-value">var(--space-3) · 24px</span>
+            <span class="grid-spec-note">Gap between vehicle cards in grid layouts.</span>
+          </div>
+          <div class="grid-spec-row">
+            <span class="grid-spec-label">Section spacing</span>
+            <span class="grid-spec-value">var(--space-12) · 96px</span>
+            <span class="grid-spec-note">Vertical padding per section, top and bottom.</span>
+          </div>
+        </div>
+        <p style="font-size:0.6875rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--color-text-tertiary);margin-bottom:var(--space-2);">Vehicle Card Grid — Column Breakpoints</p>
+        <div class="grid-breakpoint-demo">
+          <div class="grid-row">
+            <span class="grid-label">Desktop</span>
+            <div class="grid-col"></div><div class="grid-col"></div><div class="grid-col"></div>
+            <span style="font-size:0.6875rem;color:var(--color-text-tertiary);white-space:nowrap;margin-left:8px;">3 cols · 1024px+</span>
+          </div>
+          <div class="grid-row">
+            <span class="grid-label">Tablet</span>
+            <div class="grid-col"></div><div class="grid-col"></div>
+            <div class="grid-col" style="opacity:0.2;"></div>
+            <span style="font-size:0.6875rem;color:var(--color-text-tertiary);white-space:nowrap;margin-left:8px;">2 cols · 640–1023px</span>
+          </div>
+          <div class="grid-row">
+            <span class="grid-label">Mobile</span>
+            <div class="grid-col"></div>
+            <div class="grid-col" style="opacity:0.2;"></div>
+            <div class="grid-col" style="opacity:0.2;"></div>
+            <span style="font-size:0.6875rem;color:var(--color-text-tertiary);white-space:nowrap;margin-left:8px;">1 col · &lt;640px</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Motion tokens -->
+      <div class="component-showcase">
+        <p class="component-title">Motion Tokens</p>
+        <div style="padding:var(--space-1) 0;">
+          <div class="motion-row">
+            <span class="motion-name">Fast</span>
+            <span class="motion-value">150ms ease-out</span>
+            <span class="motion-use">Hover states, color transitions</span>
+          </div>
+          <div class="motion-row">
+            <span class="motion-name">Normal</span>
+            <span class="motion-value">300ms ease-out</span>
+            <span class="motion-use">Card reveals, dropdown opens</span>
+          </div>
+          <div class="motion-row">
+            <span class="motion-name">Slow</span>
+            <span class="motion-value">600ms cubic-bezier(0.16,1,0.3,1)</span>
+            <span class="motion-use">Page entrances, hero animations</span>
+          </div>
+          <div class="motion-row">
+            <span class="motion-name">Stagger</span>
+            <span class="motion-value">80ms delay per child</span>
+            <span class="motion-use">Car grids, list items entering</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SUMMARY -->
+  <section class="section" id="summary">
+    <div class="container">
+      <p class="section-label">11 — Summary</p>
+      <h2 class="section-title">Brand at a Glance</h2>
+      <p class="section-desc">Every decision in one place. Print this. Pin it. Return to it whenever something feels off.</p>
+
+      <div class="summary-grid">
+        <div class="summary-card">
+          <p class="summary-card-label">Core Emotion</p>
+          <p class="summary-card-value">Trust</p>
+        </div>
+        <div class="summary-card">
+          <p class="summary-card-label">Personality</p>
+          <p class="summary-card-value">The Knowledgeable Friend</p>
+        </div>
+        <div class="summary-card">
+          <p class="summary-card-label">Primary Color</p>
+          <p class="summary-card-value" style="display:flex;align-items:center;gap:10px;">
+            <span style="width:20px;height:20px;border-radius:4px;background:#0F4C5C;display:inline-block;flex-shrink:0;"></span>
+            Deep Teal · #0F4C5C
+          </p>
+        </div>
+        <div class="summary-card">
+          <p class="summary-card-label">Accent Color</p>
+          <p class="summary-card-value" style="display:flex;align-items:center;gap:10px;">
+            <span style="width:20px;height:20px;border-radius:4px;background:#F4845F;display:inline-block;flex-shrink:0;"></span>
+            Soft Coral · #F4845F
+          </p>
+        </div>
+        <div class="summary-card">
+          <p class="summary-card-label">Display Font</p>
+          <p class="summary-card-value" style="font-family:var(--font-display);">Fraunces</p>
+          <p class="summary-card-sub">Headings, hero, card titles</p>
+        </div>
+        <div class="summary-card">
+          <p class="summary-card-label">Body Font</p>
+          <p class="summary-card-value">DM Sans</p>
+          <p class="summary-card-sub">Paragraphs, labels, UI text</p>
+        </div>
+        <div class="summary-card">
+          <p class="summary-card-label">Corner Radius</p>
+          <p class="summary-card-value">8px medium · 9999px pills</p>
+        </div>
+        <div class="summary-card">
+          <p class="summary-card-label">Icon Style</p>
+          <p class="summary-card-value">Lucide · 2px stroke · Line</p>
+        </div>
+        <div class="summary-card">
+          <p class="summary-card-label">Voice</p>
+          <p class="summary-card-value">Warm & Direct</p>
+          <p class="summary-card-sub">Never salesy. Never cold.</p>
+        </div>
+        <div class="summary-card">
+          <p class="summary-card-label">Brand Promise</p>
+          <p class="summary-card-value">One dealer. No spam. Ever.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div style="display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:12px;">
+        <svg width="28" height="28" viewBox="0 0 40 40" fill="none">
+          <path d="M20 3 L23.5 17 L20 21 L16.5 17 Z" fill="#7ECBDB"/>
+          <path d="M20 37 L23.5 23 L20 19 L16.5 23 Z" fill="#7ECBDB" opacity="0.35"/>
+          <path d="M37 20 L23 23.5 L19 20 L23 16.5 Z" fill="#7ECBDB" opacity="0.55"/>
+          <path d="M3 20 L17 23.5 L21 20 L17 16.5 Z" fill="#7ECBDB" opacity="0.55"/>
+          <circle cx="20" cy="20" r="2.5" fill="#F4845F"/>
+        </svg>
+        <span style="font-family:var(--font-display);font-size:1.25rem;font-weight:600;color:#FAFAF8;">CarGyaan</span>
+      </div>
+      <p style="color:var(--teal-400);font-size:0.875rem;">Brand Guidelines · v1.0 · 2026</p>
+      <p style="color:var(--teal-600);font-size:0.8125rem;margin-top:6px;">One dealer. No spam. Ever.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
