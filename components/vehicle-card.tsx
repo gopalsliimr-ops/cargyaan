@@ -69,8 +69,8 @@ export function VehicleCard({ vehicle }: VehicleCardProps) {
             <span className="ml-1.5 text-sm font-normal text-[#7A9AA3]">{vehicle.variant}</span>
           </h3>
 
-          <div className="mt-3 flex items-baseline gap-1">
-            <span className="font-display text-lg font-bold text-[#0A2E37]">
+          <div className="mt-3 flex items-baseline gap-1.5">
+            <span className="font-display text-2xl font-bold text-[#0A2E37]">
               {formatPrice(vehicle.price_ex_showroom)}
             </span>
             <span className="text-[11px] text-[#7A9AA3]">ex-showroom</span>
