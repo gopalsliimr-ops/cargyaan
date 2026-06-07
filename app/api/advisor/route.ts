@@ -61,16 +61,25 @@ export async function POST(request: NextRequest) {
     .sort((a, b) => b.score - a.score)
     .slice(0, 3)
 
+  const geminiAvailable = process.env.GEMINI_API_KEY && process.env.GEMINI_API_KEY !== 'your_gemini_api_key'
+
+  const fallbackExplanation = (vehicle: Vehicle) => {
+    const onRoad = ((vehicle.price_ex_showroom + vehicle.rto_charges + vehicle.insurance_first_year + vehicle.misc_charges) / 100000).toFixed(1)
+    return `The ${vehicle.brand} ${vehicle.model} ${vehicle.variant} fits your budget at ₹${onRoad}L on-road, with ${vehicle.fuel_type} fuel and ${vehicle.transmission} transmission.`
+  }
+
   const [recommendations, conflictExplanation] = await Promise.all([
     Promise.all(
       top3.map(async ({ vehicle, score }): Promise<AdvisorRecommendation> => ({
         vehicle,
-        explanation: await generateExplanation(vehicle, answers),
+        explanation: geminiAvailable
+          ? await generateExplanation(vehicle, answers).catch(() => fallbackExplanation(vehicle))
+          : fallbackExplanation(vehicle),
         match_score: score,
       }))
     ),
-    engine.conflict_note
-      ? generateNoMatchExplanation(answers, engine.conflict_note)
+    engine.conflict_note && geminiAvailable
+      ? generateNoMatchExplanation(answers, engine.conflict_note).catch(() => null)
       : Promise.resolve(null),
   ])
 

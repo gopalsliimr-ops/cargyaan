@@ -1,7 +1,6 @@
 import Link from 'next/link'
 import { Suspense } from 'react'
 import { Button } from '@/components/ui/button'
-import { Badge } from '@/components/ui/badge'
 import { VehicleCard } from '@/components/vehicle-card'
 import { DealerPromiseBadge } from '@/components/dealer-promise-badge'
 import { SearchBar } from '@/components/search-bar'
@@ -23,7 +22,7 @@ async function PopularVehicles() {
 
   return (
     <section className="mt-12">
-      <h2 className="mb-6 font-display text-2xl font-bold text-[#0A2E37]">Popular Right Now</h2>
+      <h2 className="mb-6 font-display text-2xl font-bold tracking-[-0.01em] text-[#0A2E37]">Popular Right Now</h2>
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {(vehicles as Vehicle[]).map(v => (
           <VehicleCard key={v.id} vehicle={v} />
@@ -37,14 +36,14 @@ export default function HomePage() {
   return (
     <div>
       {/* Hero */}
-      <section className="py-12 text-center">
-        <DealerPromiseBadge className="mx-auto mb-6 w-fit" />
-        <h1 className="font-display text-4xl font-bold tracking-tight text-[#0A2E37] sm:text-5xl">
+      <section className="py-16 text-center">
+        <DealerPromiseBadge className="mx-auto mb-8 w-fit" />
+        <h1 className="font-display text-[2.75rem] font-bold leading-[1.1] tracking-[-0.02em] text-[#0A2E37] sm:text-[3.5rem]">
           Find Your Next Car.
           <br />
           <span className="text-[#0F4C5C]">One Dealer. No Spam.</span>
         </h1>
-        <p className="mx-auto mt-4 max-w-xl text-lg text-[#7A9AA3]">
+        <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-[#7A9AA3]">
           Browse every major brand. Shortlist what you love. Book a visit — and only one
           verified dealer will contact you.
         </p>
@@ -52,27 +51,28 @@ export default function HomePage() {
           <Suspense>
             <SearchBar />
           </Suspense>
-          <p className="mt-4 text-sm text-[#7A9AA3]">
-            Not sure which car?{' '}
-            <Link href="/advisor" className="font-medium text-[#0F4C5C] underline underline-offset-2 hover:text-[#F4845F] transition-colors">
-              Let AI guide you →
+          <div className="mt-4 flex justify-center">
+            <Link
+              href="/advisor"
+              className="group inline-flex items-center gap-2 rounded-full border border-[rgba(15,76,92,0.15)] bg-white px-5 py-2.5 text-sm font-medium text-[#0A2E37] shadow-sm transition-all hover:border-[#0F4C5C]/40 hover:shadow-[0_4px_12px_rgba(15,76,92,0.10)]"
+            >
+              <span className="text-base">✦</span>
+              <span>Not sure which car? Let AI guide you</span>
+              <span className="text-[#7A9AA3] transition-transform group-hover:translate-x-0.5">→</span>
             </Link>
-          </p>
+          </div>
         </div>
       </section>
 
       {/* Browse by brand */}
-      <section className="mt-10">
-        <h2 className="mb-4 text-lg font-semibold text-[#0A2E37]">Browse by Brand</h2>
+      <section className="mt-4">
+        <h2 className="mb-4 font-display text-xl font-semibold text-[#0A2E37]">Browse by Brand</h2>
         <div className="flex flex-wrap gap-2">
           {BRANDS.map(brand => (
             <Link key={brand} href={`/cars?brand=${brand}`}>
-              <Badge
-                variant="outline"
-                className="cursor-pointer border-[#0F4C5C]/20 px-4 py-2 text-sm text-[#0A2E37] hover:bg-[#0F4C5C]/5 hover:border-[#0F4C5C] hover:text-[#0F4C5C]"
-              >
+              <span className="inline-block cursor-pointer rounded-full border border-[rgba(15,76,92,0.15)] bg-white px-4 py-1.5 text-sm font-medium text-[#0A2E37] transition-all hover:border-[#0F4C5C] hover:bg-[#0F4C5C]/5 hover:text-[#0F4C5C]">
                 {brand}
-              </Badge>
+              </span>
             </Link>
           ))}
         </div>
@@ -80,16 +80,13 @@ export default function HomePage() {
 
       {/* Browse by type */}
       <section className="mt-6">
-        <h2 className="mb-4 text-lg font-semibold text-[#0A2E37]">Browse by Type</h2>
+        <h2 className="mb-4 font-display text-xl font-semibold text-[#0A2E37]">Browse by Type</h2>
         <div className="flex flex-wrap gap-2">
           {BODY_TYPES.map(type => (
             <Link key={type} href={`/cars?body_type=${type.toLowerCase()}`}>
-              <Badge
-                variant="outline"
-                className="cursor-pointer border-[#0F4C5C]/20 px-4 py-2 text-sm text-[#0A2E37] hover:bg-[#0F4C5C]/5 hover:border-[#0F4C5C] hover:text-[#0F4C5C]"
-              >
+              <span className="inline-block cursor-pointer rounded-full border border-[rgba(15,76,92,0.15)] bg-white px-4 py-1.5 text-sm font-medium text-[#0A2E37] transition-all hover:border-[#0F4C5C] hover:bg-[#0F4C5C]/5 hover:text-[#0F4C5C]">
                 {type}
-              </Badge>
+              </span>
             </Link>
           ))}
         </div>

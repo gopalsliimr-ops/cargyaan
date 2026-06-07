@@ -197,7 +197,7 @@ export function BookingForm({ vehicle }: BookingFormProps) {
             </Button>
             <Button
               type="submit"
-              className="flex-1 bg-[#F4845F] text-white hover:bg-[#F4845F]/90"
+              className="flex-1 bg-[#F4845F] text-[#0A2E37] hover:bg-[#E8673D] hover:text-[#0A2E37] font-semibold"
               disabled={isSubmitting}
             >
               {isSubmitting ? 'Booking...' : 'Confirm Booking'}

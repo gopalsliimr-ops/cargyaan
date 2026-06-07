@@ -2,8 +2,8 @@ import { Suspense } from 'react'
 import Link from 'next/link'
 import { createClient } from '@/lib/supabase/server'
 import { VehicleCard } from '@/components/vehicle-card'
-import { SearchBar } from '@/components/search-bar'
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
+import { CarsFilters } from '@/components/cars-filters'
+import { BUDGET_OPTIONS } from '@/lib/utils'
 import type { Vehicle } from '@/types'
 
 interface PageProps {
@@ -16,15 +16,6 @@ interface PageProps {
     q?: string
   }>
 }
-
-const BUDGET_OPTIONS = [
-  { value: 'all', label: 'Any Budget' },
-  { value: 'under-10l', label: 'Under ₹10L', min: 0, max: 1000000 },
-  { value: '10-15l', label: '₹10L – ₹15L', min: 1000000, max: 1500000 },
-  { value: '15-20l', label: '₹15L – ₹20L', min: 1500000, max: 2000000 },
-  { value: '20-30l', label: '₹20L – ₹30L', min: 2000000, max: 3000000 },
-  { value: 'above-30l', label: 'Above ₹30L', min: 3000000, max: 99999999 },
-]
 
 async function VehicleResults({ sp }: { sp: Awaited<PageProps['searchParams']> }) {
   const supabase = await createClient()
@@ -58,7 +49,7 @@ async function VehicleResults({ sp }: { sp: Awaited<PageProps['searchParams']> }
 
   return (
     <>
-      <p className="mb-6 text-sm text-[#7A9AA3]">{vehicles.length} cars found</p>
+      <p className="mb-6 text-sm font-medium text-[#4A6670]">{vehicles.length} cars found</p>
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {(vehicles as Vehicle[]).map(v => (
           <VehicleCard key={v.id} vehicle={v} />
@@ -71,76 +62,15 @@ async function VehicleResults({ sp }: { sp: Awaited<PageProps['searchParams']> }
 export default async function CarsPage({ searchParams }: PageProps) {
   const sp = await searchParams
 
-  const activeFilters = [
-    sp.brand,
-    sp.body_type,
-    sp.fuel_type,
-    sp.transmission,
-    sp.budget !== 'all' ? sp.budget : null,
-    sp.q,
-  ].filter(Boolean)
-
   return (
     <div>
-      <h1 className="mb-6 font-display text-2xl font-bold text-[#0A2E37]">
+      <h1 className="mb-6 font-display text-3xl font-bold tracking-[-0.01em] text-[#0A2E37]">
         {sp.brand ? `${sp.brand} Cars` : 'Browse All Cars'}
       </h1>
 
-      {/* Filters */}
-      <div className="mb-8 flex flex-wrap gap-3">
-        <div className="w-full sm:w-64">
-          <Suspense><SearchBar /></Suspense>
-        </div>
-        <Select defaultValue={sp.body_type ?? 'all'}>
-          <SelectTrigger className="w-40">
-            <SelectValue placeholder="Body Type" />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="all">All Types</SelectItem>
-            <SelectItem value="suv">SUV</SelectItem>
-            <SelectItem value="hatchback">Hatchback</SelectItem>
-            <SelectItem value="sedan">Sedan</SelectItem>
-            <SelectItem value="mpv">MPV</SelectItem>
-          </SelectContent>
-        </Select>
-        <Select defaultValue={sp.fuel_type ?? 'all'}>
-          <SelectTrigger className="w-40">
-            <SelectValue placeholder="Fuel Type" />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="all">All Fuels</SelectItem>
-            <SelectItem value="petrol">Petrol</SelectItem>
-            <SelectItem value="diesel">Diesel</SelectItem>
-            <SelectItem value="electric">Electric</SelectItem>
-            <SelectItem value="cng">CNG</SelectItem>
-          </SelectContent>
-        </Select>
-        <Select defaultValue={sp.transmission ?? 'all'}>
-          <SelectTrigger className="w-40">
-            <SelectValue placeholder="Transmission" />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="all">All Transmissions</SelectItem>
-            <SelectItem value="manual">Manual</SelectItem>
-            <SelectItem value="automatic">Automatic</SelectItem>
-          </SelectContent>
-        </Select>
-        <Select defaultValue={sp.budget ?? 'all'}>
-          <SelectTrigger className="w-44">
-            <SelectValue placeholder="Budget" />
-          </SelectTrigger>
-          <SelectContent>
-            {BUDGET_OPTIONS.map(b => (
-              <SelectItem key={b.value} value={b.value}>{b.label}</SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-        {activeFilters.length > 0 && (
-          <Link href="/cars" className="flex items-center text-sm text-[#7A9AA3] hover:text-red-500">
-            Clear all
-          </Link>
-        )}
-      </div>
+      <Suspense fallback={<div className="mb-8 h-10" />}>
+        <CarsFilters />
+      </Suspense>
 
       <Suspense fallback={
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">

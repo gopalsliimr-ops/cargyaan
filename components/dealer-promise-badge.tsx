@@ -10,7 +10,8 @@ export function DealerPromiseBadge({ className, size = 'md' }: DealerPromiseBadg
   return (
     <div
       className={cn(
-        'flex items-center gap-2 rounded-lg border border-teal-200 bg-teal-50 text-teal-700',
+        'flex items-center gap-2 rounded-lg border bg-[rgba(15,76,92,0.05)] text-[#0F4C5C]',
+        'border-[rgba(15,76,92,0.20)]',
         size === 'sm' ? 'px-3 py-2 text-xs' : 'px-4 py-3 text-sm',
         className
       )}

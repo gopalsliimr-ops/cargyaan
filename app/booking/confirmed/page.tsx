@@ -29,16 +29,16 @@ async function ConfirmationContent({ searchParams }: PageProps) {
 
   return (
     <div className="text-center">
-      <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-green-100">
-        <CheckCircle className="h-8 w-8 text-green-600" />
+      <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-[rgba(15,76,92,0.10)]">
+        <CheckCircle className="h-8 w-8 text-[#0F4C5C]" />
       </div>
-      <h1 className="font-display text-2xl font-bold text-[#0A2E37]">Visit Booked!</h1>
+      <h1 className="font-display text-3xl font-bold text-[#0A2E37]">Visit Booked!</h1>
       <p className="mx-auto mt-4 max-w-sm text-[#7A9AA3]">
         Your visit is confirmed. <strong className="text-[#0A2E37]">One dealer</strong> will contact you to confirm the
         appointment. That's our promise — no spam, no multiple calls.
       </p>
-      <div className="mx-auto mt-6 max-w-sm rounded-xl border border-green-200 bg-green-50 px-6 py-4">
-        <p className="text-sm font-medium text-green-700">
+      <div className="mx-auto mt-6 max-w-sm rounded-xl border border-[rgba(15,76,92,0.20)] bg-[rgba(15,76,92,0.05)] px-6 py-4">
+        <p className="text-sm font-medium text-[#0F4C5C]">
           Expect a call from your assigned dealer within 2 business hours.
         </p>
       </div>

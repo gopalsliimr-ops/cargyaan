@@ -200,7 +200,7 @@ export default function AdvisorPage() {
                   <Button variant="outline" size="sm">View Details</Button>
                 </Link>
                 <Link href={`/book/${vehicle.id}`}>
-                  <Button size="sm" className="bg-[#F4845F] text-white hover:bg-[#F4845F]/90">
+                  <Button size="sm" className="bg-[#F4845F] text-[#0A2E37] hover:bg-[#E8673D] hover:text-[#0A2E37] font-semibold">
                     Book a Free Visit
                   </Button>
                 </Link>
